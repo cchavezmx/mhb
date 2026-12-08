@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <meta name="description" content="La sección Leporello del Museo de Historia de la Biblia está en construcción.">
+  <title>Leporello · En construcción | Museo de Historia de la Biblia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --fondo: #f2efe7;
+      --papel: #fbf8f1;
+      --tinta: #2b2a28;
+      --acento: #a8832c;
+      --cafe: #704123;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font-family: "Iowan Old Style", Georgia, "Palatino Linotype", Palatino, serif;
+    }
+
+    .pagina {
+      width: min(100%, 68rem);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .marca {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+    }
+
+    .marca img {
+      display: block;
+      width: clamp(8.5rem, 22vw, 11rem);
+      height: auto;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 2.5rem 0 4rem;
+      text-align: center;
+    }
+
+    .ilustracion {
+      width: min(100%, 38rem);
+      height: auto;
+      margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      filter: drop-shadow(0 18px 16px rgba(65, 43, 24, .12));
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--cafe);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 8vw, 5.25rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .separador {
+      width: 3.5rem;
+      height: 2px;
+      margin: 1.5rem 0;
+      background: var(--acento);
+    }
+
+    .mensaje {
+      max-width: 33rem;
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      line-height: 1.55;
+    }
+
+    .regreso {
+      display: inline-flex;
+      min-height: 48px;
+      margin-top: 2rem;
+      padding: .7rem 1.25rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--cafe);
+      color: var(--cafe);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background-color .2s, color .2s;
+    }
+
+    .regreso:hover {
+      background: var(--cafe);
+      color: var(--papel);
+    }
+
+    .regreso:focus-visible, .marca:focus-visible {
+      outline: 3px solid var(--acento);
+      outline-offset: 4px;
+    }
+
+    footer {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(43, 42, 40, .2);
+      color: var(--cafe);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .regreso { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <a class="marca" href="/" aria-label="Ir al inicio del Museo de Historia de la Biblia">
+      <img src="/LOGO_MHB.png" alt="Museo de Historia de la Biblia" width="568" height="440">
+    </a>
+
+    <main>
+      <svg class="ilustracion" viewBox="0 0 640 270" role="img" aria-label="Libro plegable abierto en forma de acordeón" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hoja" x1="0" x2="1">
+            <stop stop-color="#f4ebd9"/>
+            <stop offset="1" stop-color="#fffdf7"/>
+          </linearGradient>
+        </defs>
+        <path d="M25 116 122 80l99 36 99-36 99 36 99-36 97 36v119l-97-36-99 36-99-36-99 36-99-36-97 36Z" fill="url(#hoja)" stroke="#704123" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m122 80 0 119m99-83v119m99-155v119m99-83v119m99-155v119" fill="none" stroke="#a8832c" stroke-width="2"/>
+        <path d="M43 140 103 118m-60 39 60-22m37-21 62 22m-62-4 62 22m38-39 61-22m-61 39 61-22m38 4 62 22m-62-4 62 22m37-39 61-22m-61 39 61-22m38 4 60 22m-60-4 60 22" fill="none" stroke="#c7ac78" stroke-linecap="round" stroke-width="3" opacity=".65"/>
+        <circle cx="320" cy="139" r="24" fill="#a8832c" opacity=".18"/>
+        <path d="M320 119v39m-13-32c5-3 9-3 13 0 4-3 8-3 13 0v24c-5-3-9-3-13 0-4-3-8-3-13 0Z" fill="none" stroke="#704123" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+
+      <p class="eyebrow">En construcción</p>
+      <h1>Leporello</h1>
+      <div class="separador" aria-hidden="true"></div>
+      <p class="mensaje">Estamos preparando una nueva forma de recorrer la historia de la Biblia, página a página. Vuelve pronto para descubrirla.</p>
+      <a class="regreso" href="/">Volver al inicio</a>
+    </main>
+
+    <footer>Museo de Historia de la Biblia</footer>
+  </div>
+</body>
+</html>
