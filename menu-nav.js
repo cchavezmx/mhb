@@ -637,13 +637,15 @@
   } catch (e) {}
   if (!UI[idiomaActual]) idiomaActual = 'es';
 
-  // Detectar si estamos en la sección Leporello
-  var enLeporello = /\/leporello\//.test(location.pathname);
+  // Detectar si estamos en la sección Leporello (con o sin barra final)
+  var enLeporello = /\/leporello(\/|$)/.test(location.pathname);
   var RUTAS_ACTIVAS = enLeporello ? LEPORELLO_RUTAS : RUTAS;
-  var PREFIJO = enLeporello ? 'leporello/' : '';
+  var PREFIJO = enLeporello ? '/leporello/' : '';
 
   function archivoActual() {
     var p = location.pathname;
+    // Leporello index sin barra final
+    if (enLeporello && /^\/leporello\/?$/.test(p)) return 'index.html';
     var name = p.substring(p.lastIndexOf('/') + 1) || 'index.html';
     if (!name || name === '/') name = 'index.html';
     return name;
@@ -658,9 +660,10 @@
   }
 
   function href(name) {
-    // En leporello las rutas son relativas a /leporello/
-    if (enLeporello && name === 'index.html') {
-      return './';
+    // En leporello usamos rutas absolutas para evitar problemas con trailingSlash: false
+    if (enLeporello) {
+      if (name === 'index.html') return '/leporello/';
+      return '/leporello/' + name;
     }
     return name;
   }
