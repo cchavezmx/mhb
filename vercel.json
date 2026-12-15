@@ -1,7 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/mhb-lep-:num(\\d{2})", "destination": "/leporello/mhb-lep-:num" }
-  ]
+  "trailingSlash": false
 }

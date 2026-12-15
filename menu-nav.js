@@ -638,7 +638,7 @@
   if (!UI[idiomaActual]) idiomaActual = 'es';
 
   // Detectar si estamos en la sección Leporello
-  var enLeporello = /\/leporello\//.test(location.pathname) || /^\/mhb-lep-\d{2}/.test(location.pathname);
+  var enLeporello = /\/leporello\//.test(location.pathname);
   var RUTAS_ACTIVAS = enLeporello ? LEPORELLO_RUTAS : RUTAS;
   var PREFIJO = enLeporello ? 'leporello/' : '';
 
