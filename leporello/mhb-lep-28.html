@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Biblia de Borso d&#x27;Este — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 28 · Museo Historia de la Biblia",
+   "titulo": "La Biblia de Borso d'Este",
+   "siglo": "Lo que costó, renglón por renglón",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "La dirigieron Taddeo Crivelli y Franco dei Russi, y con ellos trabajaron Giorgio d'Alemagna, Girolamo da Cremona y Marco dell'Avogadro, más los ayudantes del taller. El contrato corre de 1455 a 1461.",
+   "Son dos tomos, de trescientas once y doscientas noventa y tres hojas de pergamino, mil doscientas dos páginas en total. Seiscientas llevan iluminación. Es la mitad del libro, no todo: conviene decirlo, porque de esta Biblia se repite a veces que no tiene una página sin oro.",
+   "Lo que la vuelve única para un museo es que se sabe lo que costó: cinco mil seiscientas diez liras marquesanas, que al precio del oro de hoy son poco más de siete kilos de oro puro, unos ochocientos veinte mil dólares. La cuenta incluye el pergamino, la escritura, las miniaturas, la encuadernación, el estuche y la cubierta. De casi ningún libro medieval se conserva la factura.",
+   "Y para medir cuánto es eso, conviene ponerlo junto a algo conocido. En 1485, en Florencia, el banquero Giovanni Tornabuoni, tío de Lorenzo el Magnífico, contrató al pintor Domenico Ghirlandaio para cubrir de frescos la capilla mayor de Santa Maria Novella, la iglesia de los dominicos: cuatro años de trabajo y las paredes enteras de arriba abajo, con los retratos de su propia familia metidos entre las escenas del Evangelio. Le pagó mil cien ducados grandes de oro, que son cerca de cuatro kilos. Esta Biblia costó casi el doble que aquella capilla.",
+   "Y la fecha es lo que la hace estremecer. Mientras este taller de Ferrara pintaba a mano las seiscientas páginas, en Maguncia ya estaba saliendo de la prensa la Biblia de Gutenberg, que es la cara 30 de este leporello. Los dos oficios convivieron seis años sin saber cuál de los dos se estaba acabando.",
+   "Hoy está en la Biblioteca Estense de Módena, con las signaturas MS.V.G. 12 y 13. Giovanni Treccani la compró y la donó al Estado italiano en 1925."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 28 · Museum of the History of the Bible",
+   "titulo": "The Bible of Borso d'Este",
+   "siglo": "What it cost, line by line",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "It was directed by Taddeo Crivelli and Franco dei Russi, and with them worked Giorgio d'Alemagna, Girolamo da Cremona and Marco dell'Avogadro, plus the workshop assistants. The contract runs from 1455 to 1461.",
+   "There are two volumes, of three hundred eleven and two hundred ninety-three parchment leaves, one thousand two hundred two pages in all. Six hundred of them are illuminated. That is half the book, not all of it: it is worth saying so, because it is sometimes repeated that this Bible has no page without gold.",
+   "What makes it unique for a museum is that we know what it cost: five thousand six hundred ten marchesan lire, which at today's gold price is a little over seven kilos of pure gold, about eight hundred twenty thousand dollars. The account includes the parchment, the writing, the miniatures, the binding, the case and the cover. Of almost no medieval book does the invoice survive.",
+   "And to measure how much that is, it helps to set it beside something familiar. In 1485, in Florence, the banker Giovanni Tornabuoni, uncle of Lorenzo the Magnificent, hired the painter Domenico Ghirlandaio to cover with frescoes the main chapel of Santa Maria Novella, the Dominican church: four years of work and the walls covered entirely from top to bottom, with portraits of his own family set among the Gospel scenes. He paid him eleven hundred large gold ducats, which is close to four kilos. This Bible cost almost twice as much as that chapel.",
+   "And the date is what sends a shiver. While this Ferrara workshop was painting the six hundred pages by hand, in Mainz the Gutenberg Bible, which is panel 30 of this leporello, was already coming off the press. The two trades lived side by side for six years without knowing which of them was coming to an end.",
+   "Today it is in the Biblioteca Estense in Modena, under the shelf marks MS.V.G. 12 and 13. Giovanni Treccani bought it and gave it to the Italian State in 1925."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

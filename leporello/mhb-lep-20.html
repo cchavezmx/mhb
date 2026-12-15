@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Libro de Kells — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 20 · Museo Historia de la Biblia",
+   "titulo": "El Libro de Kells",
+   "siglo": "El libro más hermoso del mundo, y uno de los peor copiados",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "Trae los cuatro evangelios en latín, en el texto de la Vulgata de Jerónimo con lecturas sueltas de la versión latina anterior. Trescientas cuarenta hojas de vitela de unos 330 por 255 milímetros.",
+   "Y la transcripción es mala. La Biblioteca del Trinity College la llama notablemente descuidada: se omiten letras y se omiten palabras. El caso más claro está en la hoja 219, donde el copista volvió a escribir completo lo que ya venía en la hoja anterior; alguien se dio cuenta después y marcó el pedazo repetido con cruces rojas, sin raspar nada. El evangelio de Juan se corta en el capítulo 17, versículo 13, y las últimas hojas están dañadas.",
+   "De ahí la conclusión de quienes lo guardan: este libro no se hizo para leerlo de corrido, se hizo para ponerlo en el altar y abrirlo. Es un objeto de culto que además tiene texto, no un texto que además está adornado.",
+   "Y por poco no llega. Los Anales del Úlster cuentan que una noche del año 1006 se lo robaron de la sacristía occidental de Cenannas, que es Kells. Lo encontraron después de dos meses y veinte noches, enterrado bajo un tepe de tierra, sin su forro de oro. El ladrón quería la cubierta, no el libro, y por eso tenemos el libro.",
+   "Vale verlo junto a la cara 34, la de las estampas. Allí una imagen sirve para rastrear qué Biblia tenía abierta el grabador. Aquí ocurre lo contrario: la hechura es tan cuidada y el texto tan descuidado que el libro confiesa para qué se hizo."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 20 · Museum of the History of the Bible",
+   "titulo": "The Book of Kells",
+   "siglo": "The most beautiful book in the world, and one of the worst copied",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "It contains the four Gospels in Latin, in the text of Jerome's Vulgate with scattered readings from the earlier Latin version. Three hundred forty leaves of vellum of about 330 by 255 millimeters.",
+   "And the transcription is poor. The Library of Trinity College Dublin calls it notably careless: letters are left out and words are left out. The clearest case is on folio 219, where the copyist wrote out again in full what was already on the previous leaf; someone noticed later and marked the repeated passage with red crosses, without scraping anything off. The Gospel of John breaks off at chapter 17, verse 13, and the last leaves are damaged.",
+   "Hence the conclusion of those who keep it: this book was not made to be read straight through; it was made to be placed on the altar and opened. It is an object of worship that also has text, not a text that also happens to be decorated.",
+   "And it very nearly did not survive. The Annals of Ulster tell that one night in the year 1006 it was stolen from the western sacristy of Cenannas, which is Kells. It was found after two months and twenty nights, buried under a sod of earth, without its gold cover. The thief wanted the cover, not the book, and that is why we have the book.",
+   "It is worth seeing alongside panel 34, the one with the engravings. There, an image serves to trace which Bible the engraver had open in front of him. Here the opposite happens: the craftsmanship is so careful and the text so careless that the book confesses what it was made for."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Hexapla de Orígenes — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 9 · Museo Historia de la Biblia",
+   "titulo": "La Hexapla de Orígenes",
+   "siglo": "El asterisco (*) y el óbelo (÷), o cómo se inventó citar la fuente",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "Hacia el año 240, en Cesarea, Orígenes puso el Antiguo Testamento en seis columnas para ver en qué se apartaban unas de otras. Las dos primeras son hebreas: el texto consonántico, y el mismo texto escrito con letras griegas para que se pudiera pronunciar. Las otras cuatro son griegas: la versión de Áquila, la de Símaco, la Septuaginta y la de Teodoción.",
+   "Áquila era un prosélito de Sínope, en el Ponto, que se pasó al judaísmo y tradujo hacia el año 128 palabra por palabra las Escrituras, tan pegado al hebreo que Orígenes lo llamó esclavo de la letra: su griego es casi ilegible, y por eso mismo sirve para saber qué decía el hebreo que tenía enfrente. Símaco trabajó unos cincuenta años después e hizo lo contrario, buscar el sentido y no la palabra; Jerónimo lo prefería por su buen griego. Y Teodoción no hizo una traducción nueva sino una revisión: tomó la Septuaginta y la fue acercando al hebreo. Esa revisión suya le ganó a la Septuaginta en un libro entero: el Daniel que se lee hoy, en cualquier Biblia, es el de Teodoción, y Jerónimo ya observaba que la Iglesia leía Daniel según los Setenta nada más de nombre. La cuarta columna griega no lleva nombre de traductor porque no es de un hombre: es la Septuaginta, el Antiguo Testamento griego, y es casi cuatro siglos más antigua que las otras tres. Es la primera vez que los libros sagrados se escribieron en otra lengua, y de ahí viene el peso de esta cara: el paso al griego. Cómo se hizo lo cuenta la cara 11, donde está el mejor manuscrito que de ella nos queda.",
+   "Pero su aportación mayor no es la tabla, es un par de signos que tomó prestados. El asterisco (*) y el óbelo (÷). Ninguno de los dos era suyo: los habían inventado los bibliotecarios de Alejandría para editar a Homero, y allá el óbelo marcaba los versos que el editor tenía por falsos. Orígenes tomó las herramientas con que se editaba a los poetas paganos y las aplicó a la Escritura. A la columna de la Septuaginta le puso el asterisco donde el hebreo tiene algo que al griego le falta, y el óbelo donde el griego trae algo que el hebreo no respalda. Es la primera vez en la historia que alguien marca en un texto de dónde sale cada palabra.",
+   "Y ese óbelo sigue en uso, aunque ya nadie recuerde de dónde viene. En 1659 el matemático suizo Johann Rahn lo tomó para indicar la división, en su Teutsche Algebra. El signo ÷ que está en todos los teclados es el mismo con que Zenódoto de Éfeso marcaba un verso dudoso de Homero y con que Orígenes marcaba una palabra griega que el hebreo no respaldaba.",
+   "Eso es lo que hoy llamamos aparato crítico, y de ahí vienen las notas al pie de la Stuttgartensia de la cara 35, las remisiones al margen de la Biblia de Jerusalén de la cara 57 y las referencias entre paréntesis de la Versión APA de la cara 70. Mil ochocientos años utilizando la misma idea.",
+   "La Hexapla nunca se copió completa, y hay que precisar qué quiere decir eso: nunca se volvió a copiar la tabla de las seis columnas juntas. Henry Barclay Swete, el catedrático de Cambridge que editó la Septuaginta, lo calculó escalando desde el Antiguo Testamento del Códice Vaticano, y su cuenta es ésta: habría llenado tres mil doscientas cincuenta hojas, seis mil quinientas páginas, casi cinco veces el volumen del Códice. Simplemente nadie podía costear ese trabajo, y Swete concluyó que es improbable que alguien lo intentara siquiera: de la tabla entera sólo se copió aparte el Salterio. Así que el ejemplar de Orígenes, probablemente el único completo que existió, se quedó solo en la biblioteca de Cesarea, donde lo consultó Jerónimo. Y ahí se acabó. La biblioteca no sobrevivió a las invasiones del siglo VII, y Swete mismo pensaba que no duró mucho después de la toma de Cesarea, en el año 638. Con la biblioteca se fue el libro, y de aquel ejemplar no se volvió a saber.",
+   "Y aquí hay que hacer una distinción, porque de otro modo lo que sigue parece contradecir lo anterior. Lo imposible era copiar las seis columnas juntas: eso es lo que nadie volvió a hacer. Una sola columna es otra cosa. Es la sexta parte del bulto, y además es la única que se sostiene sola, porque es un texto bíblico seguido que se puede leer de corrido; las otras cinco no sirven de nada sueltas, sólo valen puestas al lado. Así que lo que se copió fue eso: la columna de la Septuaginta.",
+   "Pánfilo y Eusebio, los que siguieron a Orígenes en Cesarea, desprendieron la quinta columna del resto y la publicaron aparte, como una Biblia normal, con sus asteriscos y sus óbelos puestos. Jerónimo lo atestigua: dice que las provincias de Palestina leen los códices que, elaborados por Orígenes, publicaron Eusebio y Pánfilo. Esa columna sola circuló por toda Palestina en el siglo IV, mientras el ejemplar de las seis seguía quieto en un estante. Y de una de esas copias salió la versión siríaca, que tradujo el obispo Pablo de Tela hacia el año 617, en el monasterio del Enatón, cerca de Alejandría. Conviene precisar de cuál Septuaginta: de la Septuaginta revisada por Orígenes. La quinta columna es la Septuaginta, sí, en esa tabla es su columna y no la de Áquila ni la de Teodoción; pero es la que él dejó revisada, con sus asteriscos y sus óbelos puestos, y no la que corría antes de él. Y es otra clase de revisión que la de Teodoción: aquél revisó cambiando el texto, y Orígenes revisó marcándolo, de modo que cada palabra que tocó quedó a la vista.",
+   "Y esa publicación tuvo una consecuencia que nadie buscaba. Lo que Pánfilo y Eusebio sacaron de la Hexapla no era la Septuaginta de siempre: era la Septuaginta con los remiendos de Orígenes cosidos encima, porque donde al griego le faltaba algo él lo había completado desde las otras columnas. Puesta la columna sola, lejos del hebreo con que se comparaba, los asteriscos y los óbelos ya no le decían nada a nadie, y los copistas hicieron lo natural: los fueron dejando caer. El texto se quedó, los signos se perdieron, y al cabo de unas generaciones ya no había manera de saber qué palabra era del griego antiguo y cuál era un parche tomado de Áquila o de Teodoción.",
+   "Ahí está, entonces, la razón de ser de los dos tomos de esta vitrina. Field no se puso a juntar fragmentos por afición de anticuario: se puso a devolver los signos a su lugar, a decir de cada palabra si Orígenes la había marcado y con cuál de los dos signos. Eso es lo que se había borrado, y eso es lo que su obra repone. Y sólo se podía hacer porque alguien, en otra lengua, los había copiado con cuidado: la traducción siríaca conservó los signos que el griego perdió.",
+   "Queda preguntar si sobrevivió alguna Septuaginta de las que se leían antes de que Orígenes las marcara, y sí: varias, y una de ellas le lleva cuatro siglos de ventaja. En la Biblioteca John Rylands de Mánchester hay ocho fragmentos de Deuteronomio en griego copiados hacia el año 125 antes de Cristo, es decir a un siglo escaso de la traducción misma. Y del año 200, cuarenta años antes de que Orígenes se sentara a hacer la tabla, se conservan unas cincuenta hojas de un códice de Números y Deuteronomio, repartidas hoy entre Dublín y Ann Arbor. De modo que la mezcla se puede destejer por los dos lados: Field repone los signos desde el siríaco, y estos papiros muestran cómo se leía el texto antes de que los remiendos entraran. Sin ellos habría sospecha y no prueba.",
+   "Y conviene decir con precisión de qué Septuaginta estamos hablando, porque hay tres y no una. Está la traducción de Alejandría, del siglo III antes de Cristo. Están las copias que de ella se hicieron durante cuatrocientos años, apartándose de a poco unas de otras, que es lo único que Orígenes podía tener sobre el escritorio. Y está su quinta columna, hecha sobre una de esas copias y corregida luego contra el hebreo. Así que la Septuaginta de Orígenes es la nieta de la Septuaginta: la nieta también se apellida Septuaginta, lo que no es es la abuela.",
+   "De donde se sigue lo que estos dos tomos son y lo que no son. Field no repone la Septuaginta: repone la edición que Orígenes hizo de ella. Y ni siquiera la repone del todo, la dibuja. Estos dos tomos son el retrato hablado de esa nieta. Un retrato hablado se arma con la declaración de los que vieron a la persona y no con la persona, y eso es lo que Field tuvo: lo que Jerónimo declaró haber visto, lo que Eusebio y Teodoreto citaron, y sobre todo la versión siríaca, que es la testigo que mejor la miró. Con eso dibujó una cara que nadie había visto en mil doscientos años. Y eso es precisamente lo que dice su título, que habla de lo que sobrevive de la Hexapla de Orígenes y no de otra cosa. Para acercarse a la abuela hay que ir a los papiros, que son anteriores a la tabla; para saber qué hizo Orígenes, hay que venir a esta vitrina. Son dos preguntas distintas y cada una tiene su testigo.",
+   "De modo que no hay contradicción, hay dos cosas distintas: nadie copió la tabla, y alguien sí tradujo una de sus columnas. Y lo que sobrevivió fue justamente lo que perdía la comparación. La Hexapla existía para poner las versiones una al lado de otra, y lo que se salvó fue una sola columna con unas rayitas marcando dónde las demás decían otra cosa. Esos signos son la sombra de las columnas que faltan: por eso sirven, y por eso Field pudo trabajar con ellos.",
+   "Cabe aclarar que no se perdió por falta de valor sino por exceso de tamaño: se perdió por falta de copias. Es lo contrario de lo que le pasó a casi todo lo demás que este museo exhibe, y por eso vale detenerse aquí. Un texto no sobrevive por ser importante; sobrevive porque alguien se tomó el trabajo de volverlo a escribir.",
+   "¿Y qué quedó? Hay que separar dos cosas que no son la misma. Del ejemplar que Orígenes tuvo sobre la mesa en Cesarea no quedó ni una hoja. De la obra sí quedó algo, y es poco: existen dos manuscritos de la Hexapla en el mundo, los dos de Salmos y los dos son palimpsestos (raspados): el Taylor-Schechter 12.182, de la Genizá de El Cairo, del siglo VII, que conserva el Salmo 22 en dos a cinco columnas y es el más antiguo que hay; y el Ambrosiano O 39 sup. de Milán, de finales del siglo IX, con unos ciento cincuenta versículos en cinco columnas. Los dos son de Salmos porque el Salterio fue la única parte que alguien copió aparte, así que lo poco que tenemos existe por la misma razón por la que falta todo lo demás. Y los dos fueron raspados para escribir encima, por lo mismo que se raspó el Códice Efrén Rescrito de la cara 14, porque el pergamino era caro y se reusaba.",
+   "Lo que está en esta vitrina es la reconstrucción que armó con esos restos Frederick Field, un clérigo y biblista inglés que en 1863 renunció a su parroquia de Reepham para dedicarse por entero al estudio. Dejó una parroquia para pasarse años juntando los pedazos de un libro que nadie había visto en mil doscientos años. La publicó Clarendon en Oxford, de 1867 a 1875, en dos tomos que cubren todo el Antiguo Testamento, de Génesis a Ester el primero y de Job a Malaquías el segundo, y los dos están aquí.",
+   "La pregunta obligada es ésta: ¿cómo pudo reunir tanto de un libro que no existe? Además de los dos palimpsestos y de las citas de Jerónimo, de Eusebio y de Teodoreto, se apoyó sobre todo en esa versión siro-hexaplar, que es el testigo indirecto más sustancioso que existe, porque es la columna entera y trae los signos. Field la usó expresamente, y así es como pudo recuperar tanto.",
+   "Conviene decir en qué sentido este libro está completo y en qué sentido no. Como edición, lo está: la obra entera, los dos tomos, todo el Antiguo Testamento de Génesis a Malaquías, con unos Prolegómenos largos y un Auctarium de adiciones. No es una obra inconclusa ni un proyecto abandonado. Como Hexapla, no lo es, y no puede serlo: es un recolector. Reúne versículo por versículo las lecturas que sobreviven, así que tiene texto donde hay testigo y no tiene nada donde no lo hay. A eso alude su título, quae supersunt, lo que sobrevive.",
+   "Y ahí está la respuesta a lo que uno se pregunta al ver esta vitrina: cómo puede haber un libro hoy de un libro que ya no existe. Precisamente porque está hecho de puros fragmentos y de lo que otros copiaron, citaron y tradujeron. No es el libro de Orígenes: es el libro que se pudo armar con los testigos del libro de Orígenes. Esa es la única manera en que la Hexapla podía volver a estar sobre una mesa, y es la misma manera en que ha llegado hasta nosotros casi todo lo que este museo exhibe.",
+   "Una última cosa, y está a veintidós vitrinas de aquí. Lo que acaba de leer sobre los asteriscos y los óbelos lo contó San Jerónimo en su prólogo a Paralipómenos, y ese prólogo está impreso en la Biblia de 36 líneas de la cara 31, de hacia 1460. De manera que el museo guarda las dos mitades de este capítulo en dos vitrinas distintas: aquí, lo que de la Hexapla se pudo recuperar; allá, el testimonio de quien todavía la vio completa."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 9 · Museum of the History of the Bible",
+   "titulo": "Origen's Hexapla",
+   "siglo": "The asterisk (*) and the obelus (÷), or how citing the source was invented",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "Around the year 240, in Caesarea, Origen set out the Old Testament in six columns in order to see where they departed from one another. The first two are Hebrew: the consonantal text, and the same text written in Greek letters so that it could be pronounced. The other four are Greek: the version of Aquila, that of Symmachus, the Septuagint and that of Theodotion.",
+   "Aquila was a proselyte from Sinope, in Pontus, who converted to Judaism and, around the year 128, translated the Scriptures word for word, so tightly bound to the Hebrew that Origen called him a slave to the letter: his Greek is almost unreadable, and for that very reason it shows what the Hebrew in front of him said. Symmachus worked some fifty years later and did the opposite, seeking the sense and not the word; Jerome preferred him for his good Greek. And Theodotion did not make a new translation but a revision: he took the Septuagint and brought it closer to the Hebrew. That revision of his defeated the Septuagint in an entire book: the Daniel read today, in any Bible, is Theodotion's, and Jerome already observed that the Church read Daniel according to the Seventy in name only. The fourth Greek column bears no translator's name because it is not the work of one man: it is the Septuagint, the Greek Old Testament, and it is almost four centuries older than the other three. It is the first time the sacred books were written in another language, and that is where the weight of this panel comes from: the passage into Greek. How it was done is told on panel 11, where the best manuscript of it we still have is found.",
+   "But his greatest contribution is not the table; it is a pair of signs he borrowed. The asterisk (*) and the obelus (÷). Neither was his own: they had been invented by the librarians of Alexandria to edit Homer, and there the obelus marked the lines the editor considered spurious. Origen took the tools used to edit the pagan poets and applied them to Scripture. In the Septuagint column he put the asterisk where the Hebrew has something the Greek lacks, and the obelus where the Greek carries something the Hebrew does not support. It is the first time in history that anyone marked in a text where each word comes from.",
+   "And that obelus is still in use, though no one remembers where it came from. In 1659 the Swiss mathematician Johann Rahn took it to indicate division, in his Teutsche Algebra. The sign ÷ found on every keyboard is the same one with which Zenodotus of Ephesus, the first head of the Library of Alexandria, marked a doubtful line of Homer, and with which Origen marked a Greek word the Hebrew did not support.",
+   "That is what we now call a critical apparatus, and from it come the footnotes of the Stuttgartensia on panel 35, the cross-references in the margin of the Jerusalem Bible on panel 57, and the references in parentheses of the APHa Version on panel 70. Eighteen hundred years using the same idea.",
+   "The Hexapla was never copied in full, and it is worth being precise about what that means: the table of six columns together was never copied again. Henry Barclay Swete, the Cambridge professor who edited the Septuagint, worked it out by scaling up from the Old Testament of Codex Vaticanus, and his reckoning is this: it would have filled three thousand two hundred fifty leaves, six thousand five hundred pages, almost five times the size of that Codex. Quite simply, no one could pay for such a labor, and Swete concluded it is unlikely anyone even attempted it: of the whole table, only the Psalter was copied separately. So Origen's copy, probably the only complete one that ever existed, remained alone in the library of Caesarea, where Jerome consulted it. And there it ended. The library did not survive the invasions of the seventh century, and Swete himself thought it did not last long after the capture of Caesarea in the year 638. The book went with the library, and nothing more was ever heard of that copy.",
+   "And here a distinction must be made, because otherwise what follows seems to contradict what came before. What was impossible was to copy the six columns together: that is what no one ever did again. A single column is another matter. It is a sixth of the bulk, and besides, it is the only one that stands on its own, because it is a continuous biblical text that can be read straight through; the other five are of no use separately, they are only worth something side by side. So what was copied was that: the Septuagint column.",
+   "Pamphilus and Eusebius, who followed Origen in Caesarea, detached the fifth column from the rest and published it separately, as an ordinary Bible, with its asterisks and obeli in place. Jerome bears witness to it: he says that the provinces of Palestine read the codices which, prepared by Origen, Eusebius and Pamphilus published. That column alone circulated throughout Palestine in the fourth century, while the six-column copy sat still on a shelf. And from one of those copies came the Syriac version, translated by Bishop Paul of Tella around the year 617, at the monastery of the Enaton, near Alexandria. It is worth being precise about which Septuagint: the Septuagint as revised by Origen. The fifth column is the Septuagint, yes; in that table it is its column, not Aquila's or Theodotion's. But it is the one he left revised, with his asterisks and obeli in place, and not the one that circulated before him. And it is a different kind of revision from Theodotion's: Theodotion revised by changing the text, and Origen revised by marking it, so that every word he touched remained in plain view.",
+   "And that publication had a consequence no one intended. What Pamphilus and Eusebius took out of the Hexapla was not the Septuagint as it had always been: it was the Septuagint with Origen's patches sewn on top, because where the Greek lacked something he had filled it in from the other columns. With the column standing alone, far from the Hebrew it had been compared with, the asterisks and obeli no longer told anyone anything, and the copyists did the natural thing: little by little they let them drop. The text remained, the signs were lost, and after a few generations there was no way to know which word belonged to the old Greek and which was a patch taken from Aquila or Theodotion.",
+   "There, then, is the reason for the two volumes in this display case. Field did not set out to gather fragments out of an antiquarian's fondness: he set out to put the signs back in their place, to say of each word whether Origen had marked it and with which of the two signs. That is what had been erased, and that is what his work restores. And it could only be done because someone, in another language, had copied them with care: the Syriac translation kept the signs the Greek lost.",
+   "It remains to ask whether any Septuagint survived from those read before Origen marked them, and yes: several, and one of them is four centuries ahead. In the John Rylands Library in Manchester there are eight fragments of Deuteronomy in Greek copied around 125 B.C., that is, barely a century after the translation itself. And from the year 200, forty years before Origen sat down to make the table, about fifty leaves survive from a codex of Numbers and Deuteronomy, divided today between Dublin and Ann Arbor. So the mixture can be unwoven from both sides: Field restores the signs from the Syriac, and these papyri show how the text was read before the patches went in. Without them there would be suspicion and not proof.",
+   "And it is worth saying precisely which Septuagint we are talking about, because there are three and not one. There is the translation made in Alexandria, in the third century B.C. There are the copies made of it over four hundred years, drifting little by little from one another, which is all Origen could have had on his desk. And there is his fifth column, made from one of those copies and then corrected against the Hebrew. So Origen's Septuagint is the granddaughter of the Septuagint: the granddaughter also bears the family name Septuagint; what she is not is the grandmother.",
+   "From which follows what these two volumes are and what they are not. Field does not restore the Septuagint: he restores the edition Origen made of it. And he does not even restore it entirely; he draws it. These two volumes are the composite sketch of that granddaughter. A composite sketch is put together from the statements of those who saw the person, not from the person, and that is what Field had: what Jerome declared he had seen, what Eusebius and Theodoret, the fifth-century bishop and historian, quoted, and above all the Syriac version, which is the witness that looked at her most closely. With that he drew a face no one had seen in twelve hundred years. And that is precisely what his title says: it speaks of what survives of Origen's Hexapla and of nothing else. To come close to the grandmother you have to go to the papyri, which are older than the table; to know what Origen did, you have to come to this display case. They are two different questions, and each has its own witness.",
+   "So there is no contradiction; there are two different things: no one copied the table, and someone did translate one of its columns. And what survived was precisely what lost the comparison. The Hexapla existed to set the versions side by side, and what was saved was a single column with a few little marks showing where the others said something else. Those signs are the shadow of the missing columns: that is why they are useful, and that is why Field could work with them.",
+   "It should be made clear that it was not lost for lack of value but for excess of size: it was lost for lack of copies. That is the opposite of what happened to almost everything else this museum displays, and that is why it is worth pausing here. A text does not survive because it is important; it survives because someone took the trouble to write it out again.",
+   "And what remained? Two things must be separated that are not the same. Of the copy Origen had on his table in Caesarea, not a single leaf remained. Of the work, something did remain, and it is little: there are two manuscripts of the Hexapla in the world, both of Psalms and both palimpsests (scraped and written over): Taylor-Schechter 12.182, from the Cairo Genizah, of the seventh century, which preserves Psalm 22 in two to five columns and is the oldest there is; and the Ambrosian O 39 sup. in Milan, from the end of the ninth century, with about one hundred fifty verses in five columns. Both are of Psalms because the Psalter was the only part anyone copied separately, so the little we have exists for the same reason everything else is missing. And both were scraped to be written over, for the same reason the Codex Ephraemi Rescriptus on panel 14 was scraped: parchment was expensive and was reused.",
+   "What is in this display case is the reconstruction Frederick Field built from those remains. He was an English clergyman and biblical scholar who in 1863 resigned his parish of Reepham to devote himself entirely to study. He left a parish to spend years gathering the pieces of a book no one had seen in twelve hundred years. Clarendon published it in Oxford, from 1867 to 1875, in two volumes covering the whole Old Testament, Genesis to Esther in the first and Job to Malachi in the second, and both are here.",
+   "The unavoidable question is this: how could he gather so much of a book that does not exist? Besides the two palimpsests and the quotations of Jerome, Eusebius and Theodoret, he relied above all on that Syro-Hexaplar version, which is the richest indirect witness there is, because it is the whole column and carries the signs. Field used it expressly, and that is how he was able to recover so much.",
+   "It is worth saying in what sense this book is complete and in what sense it is not. As an edition, it is: the whole work, both volumes, the entire Old Testament from Genesis to Malachi, with lengthy Prolegomena and an Auctarium of additions. It is not an unfinished work or an abandoned project. As a Hexapla, it is not, and it cannot be: it is a gatherer. It collects, verse by verse, the readings that survive, so it has text where there is a witness and nothing where there is none. That is what its title refers to: quae supersunt, what survives.",
+   "And there is the answer to what one wonders on seeing this display case: how there can be a book today of a book that no longer exists. Precisely because it is made of nothing but fragments and of what others copied, quoted and translated. It is not Origen's book: it is the book that could be built from the witnesses to Origen's book. That is the only way the Hexapla could be on a table again, and it is the same way almost everything this museum displays has come down to us.",
+   "One last thing, and it is twenty-two display cases from here. What you have just read about the asterisks and obeli was told by Saint Jerome in his prologue to Paralipomenon, the old name for Chronicles, and that prologue is printed in the 36-line Bible on panel 31, from around 1460. So the museum keeps the two halves of this chapter in two different display cases: here, what could be recovered of the Hexapla; there, the testimony of one who still saw it whole."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

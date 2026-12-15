@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Códice Vaticano — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 11 · Museo Historia de la Biblia",
+   "titulo": "El Códice Vaticano",
+   "siglo": "Lo que es la Septuaginta, y lo que a este códice le falta",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "Es una Biblia entera, no un Nuevo Testamento: trae el Antiguo en griego, la Septuaginta, y el Nuevo. Va a tres columnas, de cuarenta a cuarenta y cuatro renglones cada una, en escritura continua, sin separación entre palabras ni signos de puntuación, de modo que cada renglón se lee como una sola palabra larguísima. Leerlo en voz alta era un oficio.",
+   "Conviene decir aquí qué es la Septuaginta, porque se nombra en todo el recorrido y es el primer paso de la Escritura fuera de su propia lengua. Tres generaciones después de Alejandro, los judíos de Alejandría ya hablaban griego y habían dejado de entender el hebreo: tenían la Ley y no la podían leer. La Carta de Aristeas cuenta que el rey Ptolomeo II Filadelfo, que reinó del 285 al 246 antes de Cristo, la pidió para su biblioteca y que vinieron de Jerusalén setenta y dos traductores, seis por cada una de las doce tribus. De ese número, redondeado a setenta, viene el nombre: septuaginta es setenta en latín, y por eso también se le dice LXX.",
+   "Lo que se puede documentar es más modesto y más interesante. Primero se tradujo nada más el Pentateuco, a mediados del siglo III antes de Cristo, y los demás libros vinieron en los dos siglos siguientes, por manos distintas y con oficio desigual: hay libros vertidos palabra por palabra y otros contados con bastante libertad. No fue un proyecto, fue una obra que se hizo de a poco porque hacía falta.",
+   "Y de ahí viene su peso. Es la primera vez que los libros sagrados se escribieron en otra lengua. Conviene decirlo con cuidado, porque en la sinagoga ya se venía vertiendo en voz alta la lectura al arameo desde la época persa, siglos antes; pero nadie había escrito una traducción y hecho de ella un libro. Y eso es toda la diferencia: una traducción dicha se acaba cuando el que la dice se calla, y una escrita se puede copiar, encuadernar y llevar a otro país. Por eso la Septuaginta está en este museo y aquellas lecturas en arameo no: un texto sobrevive porque alguien se tomó el trabajo de escribirlo. Es además el Antiguo Testamento que citan los apóstoles: cuando el Nuevo Testamento cita la Escritura, casi siempre está citando este griego y no el hebreo. Los primeros cristianos que no eran judíos no leyeron otra cosa. Así que este códice no trae una traducción entre varias: trae la Biblia con la que se predicó el Evangelio. Y setenta y dos, por si alguien lleva la cuenta, son las caras de este leporello.",
+   "Está en la Biblioteca Vaticana desde antes de 1475, porque aparece ya en el primer catálogo que esa biblioteca hizo de sus libros. Quinientos cincuenta años en la misma estantería, y nadie sabe de dónde llegó antes de eso.",
+   "Lo que le falta es mucho. Del Génesis le faltan desde 1:1 hasta 46:28, y lo que hoy se lee en esas páginas lo escribió una mano del siglo XV para rellenar el hueco: no es texto antiguo, es un remiendo de hace seiscientos años. Le faltan además los Salmos 105 al 137, y del Nuevo Testamento todo desde Hebreos 9:14, o sea las dos cartas a Timoteo, Tito, Filemón y el Apocalipsis entero.",
+   "Y ahí entra en la cuenta del Génesis que recorre este lado del leporello. De los siete códices bíblicos de las caras 5 a 13, cinco perdieron el principio del Génesis, y éste es uno de ellos. Las hojas de afuera son las primeras que se van, porque no tienen otra hoja que las proteja."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 11 · Museum of the History of the Bible",
+   "titulo": "Codex Vaticanus",
+   "siglo": "What the Septuagint is, and what this codex is missing",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "It is a whole Bible, not a New Testament: it contains the Old in Greek, the Septuagint, and the New. It runs in three columns of forty to forty-four lines each, in continuous script, with no space between words and no punctuation, so that each line reads like one very long word. Reading it aloud was a trade.",
+   "It is worth saying here what the Septuagint is, because it is named throughout the tour and it is the first step of Scripture outside its own language. Three generations after Alexander, the Jews of Alexandria already spoke Greek and no longer understood Hebrew: they had the Law and could not read it. The Letter of Aristeas tells that King Ptolemy II Philadelphus, who reigned from 285 to 246 B.C., asked for it for his library, and that seventy-two translators came from Jerusalem, six from each of the twelve tribes. From that number, rounded to seventy, comes the name: septuaginta is Latin for seventy, and that is why it is also called the LXX.",
+   "What can be documented is more modest and more interesting. At first only the Pentateuch was translated, in the middle of the third century B.C., and the other books came over the following two centuries, by different hands and with uneven skill: some books are rendered word for word and others told with considerable freedom. It was not a project; it was a work done little by little because it was needed.",
+   "And that is where its weight comes from. It is the first time the sacred books were written in another language. This must be said with care, because in the synagogue the reading had been rendered aloud into Aramaic since Persian times, centuries earlier; but no one had written a translation down and made a book of it. And that is the whole difference: a spoken translation ends when the one speaking falls silent, and a written one can be copied, bound and carried to another country. That is why the Septuagint is in this museum and those Aramaic readings are not: a text survives because someone took the trouble to write it down. It is also the Old Testament the apostles quote: when the New Testament quotes Scripture, it is almost always quoting this Greek and not the Hebrew. The first Christians who were not Jews read nothing else. So this codex does not contain one translation among several: it contains the Bible with which the Gospel was preached. And seventy-two, in case anyone is keeping count, is the number of panels in this leporello.",
+   "It has been in the Vatican Library since before 1475, because it already appears in the first catalogue that library made of its books. Five hundred fifty years on the same shelf, and no one knows where it came from before that.",
+   "What it is missing is a great deal. Of Genesis it lacks everything from 1:1 to 46:28, and what is read today on those pages was written by a fifteenth-century hand to fill the gap: it is not ancient text, it is a patch six hundred years old. It also lacks Psalms 105 to 137, and of the New Testament everything from Hebrews 9:14 on, that is, the two letters to Timothy, Titus, Philemon and the whole of Revelation.",
+   "And there it enters the count of Genesis that runs along this side of the leporello. Of the seven biblical codices on panels 5 to 13, five lost the beginning of Genesis, and this is one of them. The outer leaves are the first to go, because they have no other leaf to protect them."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

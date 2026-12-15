@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Biblia de Ferrara — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 44 · Museo Historia de la Biblia",
+   "titulo": "La Biblia de Ferrara",
+   "siglo": "Dos portadas, y cuatro nombres para dos hombres",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "Es la traducción del Tanaj al castellano que imprimieron en Ferrara en 1553 los judíos salidos de la península. Su lengua está más cerca de la sintaxis hebrea que del español que se hablaba, porque sigue el orden de las palabras del original: por eso cuesta leerla de corrido, y por eso sirve para estudiar.",
+   "Del mismo año hay dos tiradas, apenas distintas. Unos ejemplares llevan la dedicatoria a Ercole II de Este, duque de Ferrara, que es quien les permitió imprimir en su ciudad. Otros la llevan a doña Gracia Nasi, que financió la obra. El mismo libro, dos portadas: una para presentarse ante el poder cristiano y otra para presentarse ante la comunidad judía.",
+   "Y los dos hombres que la hicieron tenían dos nombres cada uno. Yom-Tob ben Leví Athias, que la financió y la compuso, se había llamado Álvaro de Vargas. Abraham ben Salomón Usque, que la tradujo, se había llamado Duarte Pinhel mientras vivió en Portugal. Cuatro nombres para dos personas, en un libro con dos portadas.",
+   "Y la razón de los dos nombres no es un capricho ni un seudónimo de autor. En Portugal, desde 1497, a los judíos los habían bautizado a la fuerza: o se convertían o se iban, y a muchos ni irse los dejaron. Los que siguieron siendo judíos tuvieron que serlo a escondidas, con un nombre cristiano por fuera y el de su casa por dentro. Al llegar a Ferrara, donde los duques de Este los dejaban vivir como judíos a la vista de todos, cada uno pudo volver a firmar con su nombre verdadero. Esta Biblia está firmada con los dos, y por eso lleva dos portadas: el libro hace lo mismo que hicieron sus autores.",
+   "Y conviene decir una palabra que el visitante va a encontrar en otros libros, con su razón y con el nombre de quien la decía. El término oficial era cristianos nuevos. El de la calle era marranos, y era un insulto: la ofensa estaba en echarles encima el cerdo, el animal que precisamente no comían. De dónde salió la palabra se discute hasta hoy. Sebastián de Covarrubias, que escribió en 1611 el primer gran diccionario del español, decía que así llamaban al cerdo de un año y que de ahí les vino el mote. Otros la derivan del árabe muharram, que quiere decir cosa prohibida. Y el historiador francés Joseph Pérez la hace venir del verbo marrar, errar o fallar. Lo que nadie discute es que se decía para ofender, y que ellos nunca se llamaron así: en hebreo se dicen anusim, que quiere decir los forzados. Los historiadores de hoy usan marrano como término técnico, y por eso aparece en los libros; en este leporello no se usa para nombrar a nadie.",
+   "Este Antiguo Testamento no se quedó encerrado en su comunidad. Casiodoro de Reina lo tuvo entre sus referencias al preparar la Biblia que está en la cara 46, de modo que esta traducción de desterrados entró por esa puerta en la Biblia en español más leída de los siglos siguientes."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 44 · Museum of the History of the Bible",
+   "titulo": "The Ferrara Bible",
+   "siglo": "Two title pages, and four names for two men",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "It is the translation of the Tanakh into Castilian printed in Ferrara in 1553 by the Jews who had left the Iberian Peninsula. Its language is closer to Hebrew syntax than to the Spanish that was spoken, because it follows the word order of the original: that is why it is hard to read straight through, and that is why it is useful for study.",
+   "From the same year there are two printings, barely different. Some copies carry the dedication to Ercole II d'Este, Duke of Ferrara, who allowed them to print in his city. Others carry it to Doña Gracia Nasi, who financed the work. The same book, two title pages: one to present itself before Christian power and the other to present itself before the Jewish community.",
+   "And the two men who made it each had two names. Yom-Tob ben Levi Athias, who financed and typeset it, had been called Álvaro de Vargas. Abraham ben Salomon Usque, who translated it, had been called Duarte Pinhel while he lived in Portugal. Four names for two people, in a book with two title pages.",
+   "And the reason for the two names is neither a whim nor an author's pseudonym. In Portugal, from 1497, the Jews had been baptized by force: they either converted or left, and many were not even allowed to leave. Those who went on being Jews had to do so in secret, with a Christian name on the outside and their family's name within. On reaching Ferrara, where the Dukes of Este let them live as Jews in plain sight, each could sign once more with his true name. This Bible is signed with both, and that is why it has two title pages: the book does the same thing its authors did.",
+   "And it is worth saying a word the visitor will find in other books, with its reason and with the name of those who said it. The official term was New Christians. The street term was marranos, and it was an insult: the offense lay in loading onto them the pig, the very animal they did not eat. Where the word came from is debated to this day. Sebastián de Covarrubias, who wrote in 1611 the first great dictionary of Spanish, said it was the name for a year-old pig and that the nickname came from there. Others derive it from the Arabic muharram, which means a forbidden thing. And the French historian Joseph Pérez derives it from the Spanish verb marrar, to err or to fail. What no one disputes is that it was said to offend, and that they never called themselves that: in Hebrew they are called anusim, which means the forced ones. Historians today use marrano as a technical term, and that is why it appears in books; in this leporello it is not used to name anyone.",
+   "This Old Testament did not stay shut up within its community. Casiodoro de Reina had it among his references when preparing the Bible on panel 46, so that this translation by exiles entered, through that door, into the most widely read Spanish Bible of the following centuries."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

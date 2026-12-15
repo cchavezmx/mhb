@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Peshita — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 17 · Museo Historia de la Biblia",
+   "titulo": "La Peshita",
+   "siglo": "Los cinco libros que le faltaban, y quién se los puso",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "El nombre viene del siríaco mappaqtâ pšîṭtâ, que quiere decir la versión simple, o llana, o común. No es un título de humildad: quiere decir la de todos, la que se lee en la iglesia, frente a las versiones hechas para el estudio.",
+   "El Antiguo Testamento se tradujo directamente del hebreo, antes del siglo II, con alguna ayuda de la Septuaginta y de los tárgumes arameos. El Nuevo se tradujo del griego bastante después, a principios del siglo V.",
+   "Y ese Nuevo Testamento tenía veintidós libros. Le faltaban cinco: la segunda carta de Pedro, la segunda y la tercera de Juan, la carta de Judas y el Apocalipsis. No es que los hubieran quitado: nunca entraron. Las iglesias de Oriente leyeron doscientos años un Nuevo Testamento sin Apocalipsis.",
+   "Los cinco se añadieron en el año 616, en la versión que hizo Tomás de Harqel. Para entonces esta Biblia llevaba ya dos siglos en uso con veintidós.",
+   "Conviene decir quién era ese Tomás, porque no es el apóstol. Tomás de Harqel fue obispo de Mabbug, una ciudad de Siria que hoy se llama Manbij. Se había formado en griego en el monasterio de Qenneshre, lo depusieron de su sede antes del año 602 y acabó desterrado en Egipto, en un monasterio llamado el Enatón, a nueve millas de Alejandría.",
+   "Y ahí hay algo que vale la pena. En ese mismo monasterio, por esos mismos años y desterrado igual que él, vivía Pablo de Tela, el de la cara 9, el que tradujo al siríaco la quinta columna de la Hexapla de Orígenes. Los dos trabajaban en lo mismo y a la vez: una sola empresa, encargada por el patriarca Atanasio, para poner en siríaco la Biblia entera desde el griego. Pablo se ocupó del Antiguo Testamento y Tomás del Nuevo. Dos obispos sin diócesis, en un monasterio prestado de otro país, repartiéndose las dos mitades de la Escritura.",
+   "Y Tomás hizo con su Nuevo Testamento lo que Orígenes había hecho con el Antiguo cuatro siglos antes: lo marcó. Puso asteriscos y óbelos para señalar dónde su griego decía algo que el siríaco viejo no traía. Aprendió el método del libro que su compañero de destierro estaba traduciendo en la celda de al lado. Por eso la versión harclense sirve hoy para rastrear la Hexapla: conserva los signos.",
+   "Es otra cuenta más, y por eso vale verla junto a la cara 69: veinticuatro libros en el Leningrado equivalentes a veintidós en la lista de Atanasio, más veintidós en este Nuevo Testamento, o veintinueve en el del Sinaítico pues incluye la Carta de Bernabé y el Pastor de Hermas. Cada iglesia encuadernó lo que leía y cada una contó a su manera. La Biblia etíope no cabe en esta cuenta: lo suyo no es contar distinto, es traer libros enteros que no se leen en ninguna otra Biblia del mundo. Enoc, Jubileos, los tres Meqabyan, 4 Baruc, el Sinodos, el Libro de la Alianza. Ponerla al final de esta lista sería rebajarla a una variante de conteo, cuando es otra categoría entera."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 17 · Museum of the History of the Bible",
+   "titulo": "The Peshitta",
+   "siglo": "The five books it lacked, and who added them",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "The name comes from the Syriac mappaqtâ pšîṭtâ, which means the simple, or plain, or common version. It is not a title of humility: it means the one for everyone, the one read in church, as opposed to versions made for study.",
+   "The Old Testament was translated directly from the Hebrew, before the second century, with some help from the Septuagint and the Aramaic Targums. The New was translated from the Greek considerably later, at the beginning of the fifth century.",
+   "And that New Testament had twenty-two books. It lacked five: the Second Letter of Peter, the Second and Third of John, the Letter of Jude and Revelation. It is not that they had been removed: they never went in. The Churches of the East read a New Testament without Revelation for two hundred years.",
+   "The five were added in the year 616, in the version made by Thomas of Harqel. By then this Bible had already been in use for two centuries with twenty-two.",
+   "It is worth saying who this Thomas was, because he is not the apostle. Thomas of Harqel was bishop of Mabbug, a city in Syria now called Manbij. He had been trained in Greek at the monastery of Qenneshre; he was deposed from his see before the year 602 and ended up in exile in Egypt, in a monastery called the Enaton, nine miles from Alexandria.",
+   "And there is something worth noticing there. In that same monastery, in those same years, and exiled just as he was, lived Paul of Tella, the one on panel 9, who translated into Syriac the fifth column of Origen's Hexapla. The two were working on the same thing at the same time: a single undertaking, commissioned by the patriarch Athanasius, to put the whole Bible into Syriac from the Greek. Paul took the Old Testament and Thomas the New. Two bishops without dioceses, in a borrowed monastery in another country, dividing the two halves of Scripture between them.",
+   "And Thomas did with his New Testament what Origen had done with the Old four centuries before: he marked it. He put in asterisks and obeli to show where his Greek said something the old Syriac did not have. He learned the method from the book his companion in exile was translating in the next cell. That is why the Harclean version is useful today for tracing the Hexapla: it keeps the signs.",
+   "It is one more count, and that is why it is worth seeing alongside panel 69: twenty-four books in the Leningrad Codex, equivalent to twenty-two in the list of Athanasius, plus twenty-two in this New Testament, or twenty-nine in that of Sinaiticus, since it includes the Letter of Barnabas and the Shepherd of Hermas. Each Church bound what it read, and each counted in its own way. The Ethiopian Bible does not fit into this count: what sets it apart is not counting differently, it is carrying whole books that are read in no other Bible in the world. Enoch, Jubilees, the three Meqabyan, 4 Baruch, the Sinodos, the Book of the Covenant. Putting it at the end of this list would reduce it to a variant in counting, when it is a whole other category."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

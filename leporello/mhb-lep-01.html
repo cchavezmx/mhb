@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano del recorrido · vitrinas 1 a 18 — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 1 · Museo Historia de la Biblia",
+   "titulo": "Plano del recorrido · vitrinas 1 a 18",
+   "siglo": "La biblioteca que se salvó porque se quemó",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "En Mesopotamia se escribía marcando con una caña la arcilla blanda y dejándola secar. Es el soporte más antiguo del que se conservan documentos, y tiene una virtud que ningún otro tiene: el fuego no lo destruye, lo cuece.",
+   "El caso que lo demuestra es la biblioteca del rey Asurbanipal, en Nínive. En el año 612 antes de Cristo la ciudad cayó y el palacio se incendió. Ese incendio coció las tablillas de barro, y por eso siguen aquí: la base de datos del Museo Británico cuenta hoy treinta mil novecientas cuarenta y tres tablillas de esa colección.",
+   "Y en la misma sala hay una prueba por contraste. Junto a las tablillas había tablas de escribir recubiertas de cera, que era el soporte cómodo de la época, para borrar y volver a usar. De aquéllas no quedó nada: la cera es orgánica y el fuego sí la destruye. El mismo incendio, dos soportes, uno salvado y el otro perdido.",
+   "Austen Henry Layard dio con las primeras a finales de 1849, en el palacio de Senaquerib, y su ayudante Hormuzd Rassam encontró en 1852 otra biblioteca en el palacio de Asurbanipal. La mayoría de las tablillas llegaron muy fragmentadas, y todavía se están armando.",
+   "Entre ellas estaba una que le dio mayor relevancia a la lectura de la Biblia. El 3 de diciembre de 1872, George Smith presentó en Londres la traducción de una tablilla de Nínive que cuenta un diluvio: un hombre avisado, una barca, animales embarcados, un ave soltada para ver si había tierra. Estaba escrita antes de que nadie copiara nuevamente el Génesis que hoy leemos.",
+   "Y conviene decir de dónde viene ese “nuevamente”. Según 2 Esdras 14, la Ley se había quemado, y Esdras la rehízo: durante cuarenta días, cinco escribas escribieron noventa y cuatro libros, y de ellos veinticuatro se hicieron públicos, que son los del canon hebreo contado a la manera judía. Ireneo repite lo mismo hacia el año 180, cuando dice que Dios inspiró a Esdras para rehacer las palabras de los profetas anteriores. Los libros canónicos de Esdras y Nehemías no lo cuentan así, de modo que es tradición antigua y no dato del texto hebreo.",
+   "Y de ahí lo que ese “nuevamente” sostiene. Ningún manuscrito antiguo que se conserve es el primero de nada: todos fueron copiados de otro, y ese otro de otro más. La cadena no tiene huecos, tiene eslabones que no vemos. Lo que falta no es la continuidad, son los testigos, y eso es distinto: cada copia perdida existió el tiempo suficiente para que de ella naciera la que sí tenemos. Como si fuera la tradición oral que la generación anterior deja a la siguiente.",
+   "Sabemos que la fecha de un manuscrito no es la fecha del acontecimiento. Conviene medir bien, entonces, qué es lo que esa tablilla muestra. La de Nínive es del siglo VII, pero el relato es más antiguo y el acontecimiento lo es mucho más: del Atra-Hasis, que cuenta el mismo diluvio con un hombre avisado y una nave que debe construir, existe una copia fechada por su propio colofón en el reinado de Ammi-saduqa, entre los años 1646 y 1626 antes de Cristo. Aun así, lo que esas fechas comparan son copias y no acontecimientos. Del Génesis, los manuscritos más antiguos son los de Qumrán, unas veinte copias, todas fragmentarias, y sus fechas caen entre el siglo II antes de Cristo y el I después. A nadie se le ocurre por eso fechar ahí el Génesis. El diluvio que los dos relatan es, en ambos relatos, miles de años anterior a la escritura de cualquiera de ellos."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 1 · Museum of the History of the Bible",
+   "titulo": "Floor plan of the tour · display cases 1 to 18",
+   "siglo": "The library that was saved because it burned",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "In Mesopotamia people wrote by pressing a reed into soft clay and letting it dry. It is the oldest writing material from which documents survive, and it has a virtue no other has: fire does not destroy it, it bakes it.",
+   "The case that proves it is the library of King Ashurbanipal, in Nineveh. In the year 612 B.C. the city fell and the palace burned. That fire baked the clay tablets, and that is why they are still here: the British Museum's database today counts thirty thousand nine hundred and forty-three tablets from that collection.",
+   "And in the same room there is proof by contrast. Next to the tablets there were writing boards coated with wax, the convenient material of the time, for erasing and using again. Of those, nothing remained: wax is organic, and fire does destroy it. The same fire, two materials, one saved and the other lost.",
+   "Austen Henry Layard came upon the first ones at the end of 1849, in the palace of Sennacherib, and his assistant Hormuzd Rassam found another library in 1852 in the palace of Ashurbanipal. Most of the tablets arrived badly broken, and they are still being pieced together.",
+   "Among them was one that gave greater weight to the reading of the Bible. On December 3, 1872, George Smith presented in London the translation of a tablet from Nineveh that tells of a flood: a man who was warned, a boat, animals taken aboard, a bird released to see whether there was dry land. It was written before anyone copied once again the Genesis we read today.",
+   "And it is worth saying where that “once again” comes from. According to 2 Esdras 14, the Law had been burned, and Ezra wrote it anew: over forty days, five scribes wrote ninety-four books, and of them twenty-four were made public, which are the books of the Hebrew canon as the Jews count them. Irenaeus says the same around the year 180, when he writes that God inspired Ezra to restore the words of the earlier prophets. The canonical books of Ezra and Nehemiah do not tell it this way, so it is an ancient tradition and not something stated in the Hebrew text.",
+   "And from there, what that “once again” holds up. No ancient manuscript that survives is the first of anything: every one was copied from another, and that one from yet another. The chain has no gaps; it has links we cannot see. What is missing is not the continuity, it is the witnesses, and that is a different thing: every lost copy existed long enough for the one we do have to be born from it. Much like the oral tradition one generation hands down to the next.",
+   "We know that the date of a manuscript is not the date of the event. So it is worth measuring carefully what that tablet shows. The one from Nineveh is from the seventh century, but the story is older and the event far older still: of the Atrahasis, which tells the same flood with a man who was warned and a ship he must build, there is a copy dated by its own colophon to the reign of Ammi-saduqa, between 1646 and 1626 B.C. Even so, what those dates compare are copies, not events. Of Genesis, the oldest manuscripts are the ones from Qumran, some twenty copies, all fragmentary, and their dates fall between the second century B.C. and the first century A.D. No one would think of dating Genesis there because of that. The flood both accounts tell of is, in both, thousands of years older than the writing of either one."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>
