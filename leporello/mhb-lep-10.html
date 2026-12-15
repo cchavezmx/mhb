@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Papiro P52 — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 10 · Museo Historia de la Biblia",
+   "titulo": "El Papiro P52",
+   "siglo": "Por qué una hoja escrita por los dos lados cambia la historia",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "Cabe en la palma de la mano. Conserva unas líneas del interrogatorio ante Pilato: por un lado Juan 18:31-33 y por el otro 18:37-38, con once renglones perdidos entre uno y otro, que es lo que se calcula que ocupaba el texto que falta.",
+   "Su fecha se discute, y conviene decirlo en lugar de taparlo. Colin Roberts, que lo publicó en 1935, la puso en la primera mitad del siglo II. Orsini y Clarysse la sitúan entre el 125 y el 175. Y la propia Biblioteca Rylands, que lo tiene, anota que los estudios más recientes apuntan más bien cerca del año 200.",
+   "Lo que no se discute es su forma, y ahí está lo que importa. Tiene escritura por los dos lados. Un rollo se escribe por una sola cara, porque la otra va enrollada hacia dentro y se pega. Si una hoja está escrita por los dos lados, no es de un rollo: es de un libro, de un códice con hojas cosidas.",
+   "Y eso dice algo sobre la gente que lo usó. En el siglo II el mundo culto leía en rollos; el códice se tenía por formato de cuaderno, de apuntes, de cosa práctica y sin prestigio. Los cristianos lo adoptaron temprano y casi sin excepción. Preferían un libro que se abre en cualquier página, que se carga bajo el brazo y que se puede consultar de un salto, a un rollo elegante que hay que desenrollar entero.",
+   "Esa decisión es la que ganó. Todo lo que viene después en este leporello, de la cara 11 a la 72, son códices y libros. El rollo se quedó en la sinagoga, donde sigue, y el resto del mundo lee en el formato que eligieron los que usaban esta hoja.",
+   "Un detalle de estante, para terminar. Este papiro se guarda en la Biblioteca John Rylands de Mánchester con el número 457, y el 458, el de al lado, es también un papiro bíblico: ocho fragmentos del Deuteronomio en griego, copiados hacia el año 125 antes de Cristo, de los más antiguos que existen de la Septuaginta. Uno de los testigos más viejos del Nuevo Testamento y uno de los más viejos del Antiguo en griego, con trescientos años de diferencia entre los dos, acabaron durmiendo en el mismo estante y con el número seguido. Y ese Deuteronomio de Mánchester es de la misma edad que el Rollo de Isaías de la cara 4: la Escritura en sus dos lenguas, copiada por la misma generación."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 10 · Museum of the History of the Bible",
+   "titulo": "Papyrus P52",
+   "siglo": "Why a leaf written on both sides changes history",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "It fits in the palm of your hand. It preserves a few lines of the questioning before Pilate: on one side John 18:31-33 and on the other 18:37-38, with eleven lines lost between them, which is what the missing text is calculated to have taken up.",
+   "Its date is disputed, and it is better to say so than to cover it up. Colin Roberts, who published it in 1935, placed it in the first half of the second century. Orsini and Clarysse place it between 125 and 175. And the Rylands Library itself, which holds it, notes that the most recent studies point rather to around the year 200.",
+   "What is not disputed is its form, and that is what matters. It has writing on both sides. A scroll is written on one side only, because the other is rolled inward and rubs. If a leaf is written on both sides, it is not from a scroll: it is from a book, a codex with sewn leaves.",
+   "And that says something about the people who used it. In the second century the educated world read from scrolls; the codex was considered a notebook format, for jottings, a practical thing without prestige. Christians adopted it early and almost without exception. They preferred a book that opens at any page, that can be carried under the arm and consulted at a leap, to an elegant scroll that has to be unrolled all the way.",
+   "That decision is the one that won. Everything that comes after it in this leporello, from panel 11 to 72, is codices and books. The scroll stayed in the synagogue, where it still is, and the rest of the world reads in the format chosen by those who used this leaf.",
+   "A detail from the shelf, to finish. This papyrus is kept in the John Rylands Library in Manchester under number 457, and 458, the one next to it, is also a biblical papyrus: eight fragments of Deuteronomy in Greek, copied around 125 B.C., among the oldest of the Septuagint that exist. One of the oldest witnesses to the New Testament and one of the oldest to the Old in Greek, three hundred years apart, ended up sleeping on the same shelf with consecutive numbers. And that Manchester Deuteronomy is the same age as the Isaiah Scroll on panel 4: Scripture in its two languages, copied by the same generation."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

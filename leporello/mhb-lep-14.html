@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Códice de Beza y el Códice Efrén Rescrito — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 14 · Museo Historia de la Biblia",
+   "titulo": "El Códice de Beza y el Códice Efrén Rescrito",
+   "siglo": "De dónde salió cada uno",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "El Beza conserva 406 hojas de las 534 que probablemente tuvo, y de los cuatro evangelios sólo Lucas está completo. Teodoro de Beza lo donó a la Universidad de Cambridge en 1581, y ahí sigue.",
+   "Antes de eso salió de Lyon en 1562, cuando los hugonotes saquearon la biblioteca de un monasterio. Beza contó que el libro llevaba años olvidado allí; la mayoría de los estudiosos de hoy no le cree esa versión y lo tiene por botín. El propio Beza le puso primero un nombre y luego otro, lo cual no ayuda a aclararlo.",
+   "El Efrén Rescrito está en París. Tischendorf fue quien leyó el texto borrado y lo publicó: el Nuevo Testamento en 1843 y el Antiguo en 1845. El facsímil de esa edición de 1845 es el que está en esta vitrina.",
+   "Queda por decir qué dice ese ocho por ciento de más que el Beza trae en los Hechos. Son unas tres mil seiscientas palabras repartidas en casi quinientos lugares, y lo primero que sorprende al recorrerlas es lo que no hay. No hay un dicho nuevo de Jesús, no hay un episodio que las demás Biblias oculten, no hay otra doctrina. Hay horas, escalones, puertos, nombres y, sobre todo, motivos.",
+   "Algunos ejemplos. En Éfeso, Pablo enseñaba en la escuela de Tirano de la hora quinta a la décima, es decir de once de la mañana a cuatro de la tarde, que era la hora muerta en que el calor paraba el trabajo y el aula quedaba libre. Pedro y el ángel, al salir de la cárcel, bajaron los siete escalones. El barco de vuelta hizo escala en Trogilio, un puerto que ninguna otra Biblia menciona. Y al final del discurso de Pablo en la sinagoga de Antioquía hay tres palabras que cambian la escena entera: y guardaron silencio.",
+   "Los motivos son lo más humano del códice. En Filipos, los magistrados mandan soltar a Pablo y a Silas porque se reunieron en la plaza y, acordándose del terremoto que había ocurrido, tuvieron miedo. Y cuando van a sacarlos de la cárcel llegan con muchos amigos y se disculpan: no sabíamos de ustedes que fueran hombres justos. Luego les piden que se marchen, no sea que se junten otra vez contra nosotros. El texto que leemos dice que los soltaron; éste dice por qué, y los deja temblando.",
+   "Hay una lectura que se discute más que ninguna. Al contar la profecía de Ágabo en Antioquía, el Beza dice: y estando nosotros reunidos. Ese pronombre pondría al autor de los Hechos presente en Antioquía, y eso toca de lleno la pregunta de quién escribió el libro.",
+   "Y hay una sola que no es un detalle, sino otra decisión. En el decreto del concilio de Jerusalén, el Beza quita lo estrangulado y pone en su lugar la regla de oro al revés: y lo que no quieran que se les haga a ustedes, no lo hagan a otro. Con eso el decreto deja de ser una lista de alimentos y se vuelve una regla moral.",
+   "Conviene saber también hasta dónde llega este testigo, porque los libros de divulgación suelen pasarlo por alto. El texto de Hechos del Beza se interrumpe en el capítulo 22, versículo 29, de modo que falta la cuarta parte del libro, y además tiene cuatro huecos por hojas perdidas. Por eso dos de las lecturas que más se le atribuyen no son suyas: la confesión del eunuco etíope, creo que Jesucristo es el Hijo de Dios, cae dentro del primero de esos huecos, y el final ampliado del último capítulo cae después de que el códice se acaba. Son lecturas occidentales, sí, pero vienen de los testigos latinos y siríacos.",
+   "Lo que ninguna de estas lecturas puede decirnos es cuál de las dos formas se escribió primero, y por eso la discusión lleva tres siglos abierta. Los siete escalones y la hora quinta son exactamente lo que añadiría alguien que estuvo ahí, y exactamente lo que añadiría un buen narrador cien años después.",
+   "Los Hechos según el Códice de Beza: Las lecturas occidentales, una por una",
+   "Cómo leer esta lista",
+   "Van aquí las lecturas que cambian algo: las que añaden un dato, un motivo, un nombre, un lugar o una hora. Quedan fuera cientos de variantes de una sola palabra, que son las más y las que menos dicen. El número es el del capítulo y el versículo de los Hechos, y lo que sigue es lo que el Beza trae de más o de distinto.",
+   "Los cuatro huecos por hojas perdidas caen de 8:29 a 10:14, de 21:2 a 21:10, de 21:16 a 21:18 y de 22:10 a 22:20, y en 22:29 el libro se interrumpe del todo. Donde una lectura cae en uno de esos huecos y se conserva nada más en el latín del mismo códice, va dicho en su lugar.",
+   "El castellano es nuestro, hecho sobre la traducción inglesa del texto occidental que publicó en 1923 Albert Curtis Clark, catedrático de latín en Oxford, que sigue a Beza y marca lo que el texto occidental añade. Cada lectura está por cotejarse contra el griego del propio códice.",
+   "Hechos 1 a 7",
+   "2:30. Donde el texto corriente dice que Dios juró a David sentar en su trono a uno de su descendencia, Beza añade que lo haría “según la carne” y que levantaría “al Cristo”.",
+   "4:18. Antes de prohibirles hablar, Beza dice que los del concilio “se pusieron de acuerdo en esta decisión”. El texto corriente sólo refiere la orden.",
+   "4:24. Al oír a Pedro y a Juan, los hermanos alzaron la voz a Dios “y reconocieron la obra de Dios”.",
+   "4:31. Después de que el lugar tembló y todos quedaron llenos del Espíritu, Beza añade que hablaban la palabra de Dios “a todo el que quisiera creer”.",
+   "4:32. A la frase de que todo lo tenían en común, Beza añade: “y no había entre ellos distinción alguna”.",
+   "5:15. A la sombra de Pedro sanando a los enfermos, Beza añade: “Porque quedaban libres de toda enfermedad que cada uno de ellos tenía”.",
+   "5:18. Tras el encarcelamiento de los apóstoles, Beza añade: “y cada uno se fue a su casa”.",
+   "5:39. A las palabras de Gamaliel, “no podrán destruirlos”, Beza añade: “ni ustedes ni reyes ni tiranos; apártense, pues, de estos hombres”.",
+   "6:10. No podían resistir a la sabiduría de Esteban, dice el texto corriente. Beza explica por qué se callaron: “porque los refutaba con toda franqueza. No pudiendo, pues, hacer frente a la verdad”, sobornaron a unos hombres.",
+   "7:24. Moisés, al defender al hebreo, mató al egipcio “y lo escondió en la arena”.",
+   "Hechos 10 a 14",
+   "El capítulo 8 queda cortado en el versículo 29 y el 9 falta entero: son las ocho hojas perdidas. El texto reanuda en 10:14.",
+   "10:25. En lugar de la llegada escueta de Pedro, Beza cuenta la escena: “Y acercándose Pedro a Cesarea, uno de los criados corrió por delante y anunció que había llegado. Y Cornelio se levantó de un salto” y salió a su encuentro.",
+   "10:30. Cornelio no dice sólo que hacía cuatro días estaba orando: dice “desde el tercer día estaba ayunando”.",
+   "11:2. Antes de que Pedro suba a Jerusalén, Beza intercala un párrafo entero: Pedro “quiso por bastante tiempo viajar a Jerusalén; y llamando a los hermanos, los confirmó, hablándoles largamente” por las aldeas del camino.",
+   "11:17. Al “¿quién era yo para poder estorbar a Dios?”, Beza añade el objeto: “para no darles el Espíritu Santo cuando creyeron en Él”.",
+   "11:25. Bernabé no sale a buscar a Saulo sin más: sale “habiendo oído que Saulo estaba en Tarso”, y al encontrarlo “lo exhortó” a venir.",
+   "11:28. La lectura más discutida del libro. Antes de la profecía de Ágabo en Antioquía, Beza dice: “Y hubo mucho regocijo; y estando nosotros reunidos”.",
+   "Ese “nosotros” pondría al autor de los Hechos presente en Antioquía, lo que toca directamente la cuestión de quién escribió el libro.",
+   "12:10. Pedro y el ángel, al salir de la cárcel, “bajaron los siete escalones”.",
+   "12:21. Herodes habló al pueblo “después de haberse reconciliado con los de Tiro”, y Beza añade al final que “bajó del trono, y estando todavía vivo” fue comido de gusanos.",
+   "13:8. El mago Elimas se oponía a la fe “porque los oía con grandísimo gusto”, dice Beza del procónsul.",
+   "13:27. A los que no reconocieron a Jesús, Beza añade: “y después de juzgarlo lo entregaron”, y en el versículo siguiente, “pidieron a Pilato que lo crucificara”.",
+   "13:33. Donde el texto corriente cita el Salmo 2, Beza dice “en el primer Salmo” y alarga la cita: “Pídeme y te daré las naciones por heredad, y los confines de la tierra por posesión”.",
+   "13:43. Al final del discurso en la sinagoga, Beza añade tres palabras que cambian la escena: “Y guardaron silencio”.",
+   "14:2. A la oposición de los judíos, Beza añade: “Pero el Señor les dio pronto la paz”.",
+   "14:10. Pablo no dice sólo “levántate derecho sobre tus pies”: dice “te digo en el nombre del Señor Jesucristo, levántate derecho sobre tus pies y anda”.",
+   "14:25. Al bajar a Atalía, Beza añade que iban “predicándoles la buena nueva”.",
+   "Hechos 15 a 19",
+   "15:2. Pablo no disputa en abstracto: Beza dice que “Pablo hablaba con firmeza, sosteniendo que debían quedarse tal como estaban cuando creyeron”.",
+   "15:5. Los que piden circuncidar a los gentiles lo hacen “para que fueran juzgados delante de ellos”.",
+   "15:12. Beza añade la pieza que falta en el relato corriente: “Y los ancianos estuvieron de acuerdo con lo dicho por Pedro”.",
+   "15:20 y 15:29. El cambio de fondo, y el único de esta lista que altera una decisión. Beza quita del decreto “lo estrangulado” y pone en su lugar la regla de oro en negativo: “y lo que no quieran que se les haga a ustedes, no lo hagan a otro”.",
+   "Con eso el decreto del concilio de Jerusalén deja de ser una lista de alimentos y se vuelve una regla moral.",
+   "15:22. Judas no se llama Barsabás sino “Judas llamado Barrabás”.",
+   "15:32. Judas y Silas van descritos como “llenos del Espíritu Santo”.",
+   "15:34. Beza explica lo que el texto corriente deja en el aire: “Pero a Silas le pareció bien quedarse allí, y Judas viajó solo”.",
+   "15:38. Pablo da su razón para no llevar a Juan Marcos: “diciendo que el que se apartó de ellos desde Panfilia” no debía ir.",
+   "16:10. Pablo no sale sin contarlo: “nos refirió la visión”.",
+   "16:12. De Filipos, Beza dice que era “la capital”.",
+   "16:19. Los amos de la muchacha actúan porque “quedaron privados de la ganancia que por ella tenían”.",
+   "16:35. El pasaje más humano del libro. Los magistrados mandan soltar a Pablo porque “se reunieron en la plaza y, acordándose del terremoto que había ocurrido, tuvieron miedo”.",
+   "16:39. Y al sacarlos se disculpan: llegaron “con muchos amigos a la cárcel” y dijeron: “No sabíamos de ustedes que fueran hombres justos”, y les pidieron que se fueran “no sea que se junten otra vez contra nosotros, clamando contra ustedes”.",
+   "17:4. De los que creyeron en Tesalónica, Beza precisa: “y de los griegos y de los de posición honorable, hombres y mujeres, muchos”.",
+   "17:34. Dionisio el areopagita aparece nombrado como “un cierto Dionisio, areopagita”.",
+   "18:4. Pablo en Corinto “introducía el nombre del Señor Jesús”, y Beza añade: “Y después de mucho discurso, e interpretadas las Escrituras”.",
+   "18:12. Los judíos se levantan contra Pablo “habiendo hablado entre ellos”, y “le echaron mano”.",
+   "18:17. Ante la golpiza a Sóstenes, Beza dice que “Galión fingió no verlo”.",
+   "18:21. Pablo da su razón para dejar Éfeso: “Es necesario que yo guarde sin falta la fiesta que viene en Jerusalén”.",
+   "18:27. Apolo no cruza a Acaya por su cuenta: “Ahora bien, ciertos corintios estaban de paso en Éfeso, y habiéndolo oído, lo exhortaron a cruzar”.",
+   "19:1. Pablo quería ir a Jerusalén “por voluntad propia”, y “el Espíritu le dijo que volviera a Asia”.",
+   "Es el rasgo más constante del texto occidental: donde el otro dice que alguien hizo algo, éste dice que el Espíritu lo movió.",
+   "19:9. La lectura más famosa, y la que más se cita como prueba de que alguien estuvo ahí. Pablo enseñaba en la escuela de Tirano “de la hora quinta a la décima”.",
+   "De once de la mañana a cuatro de la tarde: la hora muerta, cuando el calor paraba el trabajo y el aula quedaba libre.",
+   "19:28. Los plateros, al oír a Demetrio, “corrieron a la calle” gritando.",
+   "19:39. El escribano dice que el asunto “se resolverá conforme a la ley de la asamblea”.",
+   "Hechos 20 a 22, hasta donde llega el códice",
+   "20:3. Pablo no decide volver por Macedonia: “el Espíritu le dijo” que volviera.",
+   "20:4. Beza da nombre y ciudad a uno de los acompañantes: “Eutico, de los efesios”.",
+   "20:15. El barco “hizo escala en Trogilio”, un puerto que las demás Biblias no mencionan.",
+   "20:16. Pablo pasa de largo por Éfeso porque temía que “pudiera ocurrirle una detención”.",
+   "20:31. A los tres años de advertir a los efesios con lágrimas, Beza añade: “por tres años y aun más”.",
+   "21:1. Al itinerario de Patara, Beza añade un puerto: “y Mira”.",
+   "21:16. Nasón no vivía en Jerusalén: “cuando llegamos a cierta aldea, nos quedamos con” él.",
+   "Este pasaje cae en uno de los huecos del griego de Beza y se conserva sólo en el latín del mismo códice.",
+   "21:22. Beza explica la urgencia: “Es necesario que la multitud se reúna, porque” van a saber que has venido.",
+   "22:29. Aquí se acaba el Códice de Beza. Clark lo anota con una línea: todo lo demás del códice falta.",
+   "Lo que no está en Beza y suele atribuírsele",
+   "Para los capítulos 23 a 28 de los Hechos no hay texto de Beza, y las lecturas occidentales de esa parte vienen de otros testigos: el palimpsesto latino de Fleury, el margen de la versión harclense en siríaco y unos pocos minúsculos griegos. Las dos que más se citan son el final ampliado de 28:31 y el centurión que entrega los presos al jefe del campamento, en 28:16. Son occidentales, sí, pero no son del Beza."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 14 · Museum of the History of the Bible",
+   "titulo": "Codex Bezae and Codex Ephraemi Rescriptus",
+   "siglo": "Where each one came from",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "Bezae keeps 406 of the 534 leaves it probably once had, and of the four Gospels only Luke is complete. Theodore Beza, the Reformer who succeeded Calvin in Geneva, gave it to the University of Cambridge in 1581, and there it remains.",
+   "Before that it left Lyon in 1562, when the Huguenots sacked the library of a monastery. Beza said the book had lain forgotten there for years; most scholars today do not believe that version and regard it as plunder. Beza himself gave it first one name and then another, which does not help clear things up.",
+   "Codex Ephraemi Rescriptus is in Paris. Constantin von Tischendorf, the German scholar of biblical manuscripts, was the one who read the erased text and published it: the New Testament in 1843 and the Old in 1845. The facsimile of that 1845 edition is the one in this display case.",
+   "It remains to say what that extra eight percent Bezae carries in Acts actually says. It is some three thousand six hundred words spread over nearly five hundred places, and the first surprise in going through them is what is not there. There is no new saying of Jesus, no episode the other Bibles hide, no other doctrine. There are hours, steps, ports, names and, above all, motives.",
+   "Some examples. In Ephesus, Paul taught in the school of Tyrannus from the fifth hour to the tenth, that is, from eleven in the morning to four in the afternoon, the dead hours when the heat stopped work and the lecture hall stood empty. Peter and the angel, on leaving the prison, went down the seven steps. The ship on the way back put in at Trogyllium, a port no other Bible mentions. And at the end of Paul's speech in the synagogue at Antioch there are four words that change the whole scene: and they kept silence.",
+   "The motives are the most human thing in the codex. In Philippi, the magistrates order Paul and Silas released because they assembled in the marketplace and, remembering the earthquake that had happened, they were afraid. And when they come to take them out of the prison they arrive with many friends and apologize: we did not know about you that you were righteous men. Then they ask them to leave, lest they gather together against us again. The text we read says they were released; this one says why, and leaves them trembling.",
+   "There is one reading debated more than any other. In telling of the prophecy of Agabus in Antioch, Bezae says: and when we were gathered together. That pronoun would place the author of Acts present in Antioch, and that goes straight to the question of who wrote the book.",
+   "And there is only one that is not a detail but a different decision. In the decree of the Council of Jerusalem, Bezae removes what is strangled and puts in its place the Golden Rule turned around: and whatever you do not want done to you, do not do to another. With that, the decree ceases to be a list of foods and becomes a moral rule.",
+   "It is also worth knowing how far this witness reaches, because popular books tend to pass over it. Bezae's text of Acts breaks off at chapter 22, verse 29, so a quarter of the book is missing, and it also has four gaps from lost leaves. That is why two of the readings most often attributed to it are not its own: the confession of the Ethiopian eunuch, I believe that Jesus Christ is the Son of God, falls inside the first of those gaps, and the expanded ending of the last chapter falls after the codex ends. They are Western readings, yes, but they come from the Latin and Syriac witnesses.",
+   "What none of these readings can tell us is which of the two forms was written first, and that is why the debate has been open for three centuries. The seven steps and the fifth hour are exactly what someone who was there would add, and exactly what a good storyteller would add a hundred years later.",
+   "Acts according to Codex Bezae: The Western readings, one by one",
+   "How to read this list",
+   "Listed here are the readings that change something: those that add a detail, a motive, a name, a place or an hour. Left out are hundreds of one-word variants, which are the majority and say the least. The number is the chapter and verse of Acts, and what follows is what Bezae has in addition or differently.",
+   "The four gaps from lost leaves fall from 8:29 to 10:14, from 21:2 to 21:10, from 21:16 to 21:18 and from 22:10 to 22:20, and at 22:29 the book breaks off altogether. Where a reading falls in one of those gaps and survives only in the Latin of the same codex, this is said in its place.",
+   "The wording is ours, based on the English translation of the Western text published in 1923 by Albert Curtis Clark, professor of Latin at Oxford, which follows Bezae and marks what the Western text adds. Each reading is still to be checked against the Greek of the codex itself.",
+   "Acts 1 to 7",
+   "2:30. Where the usual text says God swore to David to set one of his descendants on his throne, Bezae adds that he would do so “according to the flesh” and would raise up “the Christ”.",
+   "4:18. Before forbidding them to speak, Bezae says the members of the council “agreed on this decision”. The usual text reports only the order.",
+   "4:24. On hearing Peter and John, the brethren lifted up their voice to God “and recognized the work of God”.",
+   "4:31. After the place shook and all were filled with the Spirit, Bezae adds that they spoke the word of God “to everyone who wished to believe”.",
+   "4:32. To the statement that they had all things in common, Bezae adds: “and there was no distinction among them at all”.",
+   "5:15. To Peter's shadow healing the sick, Bezae adds: “For they were set free from every sickness that each of them had”.",
+   "5:18. After the apostles were jailed, Bezae adds: “and each one went to his own house”.",
+   "5:39. To Gamaliel's words, “you will not be able to destroy them”, Bezae adds: “neither you nor kings nor tyrants; keep away, then, from these men”.",
+   "6:10. They could not resist Stephen's wisdom, says the usual text. Bezae explains why they fell silent: “because he refuted them with all boldness. Being unable, then, to face the truth”, they bribed some men.",
+   "7:24. Moses, defending the Hebrew, killed the Egyptian “and hid him in the sand”.",
+   "Acts 10 to 14",
+   "Chapter 8 is cut off at verse 29 and chapter 9 is missing entirely: these are the eight lost leaves. The text resumes at 10:14.",
+   "10:25. Instead of Peter's bare arrival, Bezae tells the scene: “And as Peter drew near to Caesarea, one of the servants ran ahead and announced that he had come. And Cornelius leaped up” and went out to meet him.",
+   "10:30. Cornelius does not say only that four days earlier he was praying: he says “from the third day I was fasting”.",
+   "11:2. Before Peter goes up to Jerusalem, Bezae inserts a whole paragraph: Peter “wished for a considerable time to journey to Jerusalem; and calling the brethren, he strengthened them, speaking at length” in the villages along the way.",
+   "11:17. To “who was I that I could stand in God's way?”, Bezae adds the object: “so as not to give them the Holy Spirit when they believed in him”.",
+   "11:25. Barnabas does not simply go out to look for Saul: he goes “having heard that Saul was in Tarsus”, and on finding him “he urged him” to come.",
+   "11:28. The most debated reading in the book. Before the prophecy of Agabus in Antioch, Bezae says: “And there was much rejoicing; and when we were gathered together”.",
+   "That “we” would place the author of Acts present in Antioch, which bears directly on the question of who wrote the book.",
+   "12:10. Peter and the angel, on leaving the prison, “went down the seven steps”.",
+   "12:21. Herod spoke to the people “after he had been reconciled with the men of Tyre”, and Bezae adds at the end that “he came down from the throne, and while he was still alive” he was eaten by worms.",
+   "13:8. The sorcerer Elymas opposed the faith “because he heard them with the greatest pleasure”, says Bezae of the proconsul.",
+   "13:27. Of those who did not recognize Jesus, Bezae adds: “and after judging him they handed him over”, and in the next verse, “they asked Pilate to crucify him”.",
+   "13:33. Where the usual text quotes Psalm 2, Bezae says “in the first Psalm” and extends the quotation: “Ask of me and I will give you the nations for an inheritance, and the ends of the earth for a possession”.",
+   "13:43. At the end of the speech in the synagogue, Bezae adds four words that change the scene: “And they kept silence”.",
+   "14:2. To the opposition of the Jews, Bezae adds: “But the Lord soon gave them peace”.",
+   "14:10. Paul does not say only “stand upright on your feet”: he says “I tell you in the name of the Lord Jesus Christ, stand upright on your feet and walk”.",
+   "14:25. On going down to Attalia, Bezae adds that they went “preaching the good news to them”.",
+   "Acts 15 to 19",
+   "15:2. Paul does not argue in the abstract: Bezae says that “Paul spoke firmly, maintaining that they should remain just as they were when they believed”.",
+   "15:5. Those who call for circumcising the Gentiles do so “so that they might be judged before them”.",
+   "15:12. Bezae adds the piece missing from the usual account: “And the elders agreed with what Peter had said”.",
+   "15:20 and 15:29. The substantial change, and the only one in this list that alters a decision. Bezae removes “what is strangled” from the decree and puts in its place the Golden Rule in its negative form: “and whatever you do not want done to you, do not do to another”.",
+   "With that, the decree of the Council of Jerusalem ceases to be a list of foods and becomes a moral rule.",
+   "15:22. Judas is not called Barsabbas but “Judas called Barabbas”.",
+   "15:32. Judas and Silas are described as “full of the Holy Spirit”.",
+   "15:34. Bezae explains what the usual text leaves hanging: “But it seemed good to Silas to remain there, and Judas traveled alone”.",
+   "15:38. Paul gives his reason for not taking John Mark: “saying that the one who had withdrawn from them in Pamphylia” should not go.",
+   "16:10. Paul does not set out without telling it: “he related the vision to us”.",
+   "16:12. Of Philippi, Bezae says it was “the capital”.",
+   "16:19. The girl's masters act because “they were deprived of the gain they had through her”.",
+   "16:35. The most human passage in the book. The magistrates order Paul released because “they assembled in the marketplace and, remembering the earthquake that had happened, they were afraid”.",
+   "16:39. And as they bring them out they apologize: they came “with many friends to the prison” and said: “We did not know about you that you were righteous men”, and asked them to leave “lest they gather together against us again, crying out against you”.",
+   "17:4. Of those who believed in Thessalonica, Bezae specifies: “and of the Greeks and of those of honorable standing, men and women, many”.",
+   "17:34. Dionysius the Areopagite appears named as “a certain Dionysius, an Areopagite”.",
+   "18:4. Paul in Corinth “brought in the name of the Lord Jesus”, and Bezae adds: “And after much discourse, and with the Scriptures interpreted”.",
+   "18:12. The Jews rise up against Paul “having spoken among themselves”, and “they laid hands on him”.",
+   "18:17. At the beating of Sosthenes, Bezae says that “Gallio pretended not to see it”.",
+   "18:21. Paul gives his reason for leaving Ephesus: “I must by all means keep the coming feast in Jerusalem”.",
+   "18:27. Apollos does not cross to Achaia on his own: “Now certain Corinthians were staying in Ephesus, and having heard him, they urged him to cross over”.",
+   "19:1. Paul wished to go to Jerusalem “of his own will”, and “the Spirit told him to return to Asia”.",
+   "It is the most constant feature of the Western text: where the other says someone did something, this one says the Spirit moved him.",
+   "19:9. The most famous reading, and the one most often cited as proof that someone was there. Paul taught in the school of Tyrannus “from the fifth hour to the tenth”.",
+   "From eleven in the morning to four in the afternoon: the dead hours, when the heat stopped work and the lecture hall stood empty.",
+   "19:28. The silversmiths, on hearing Demetrius, “ran into the street” shouting.",
+   "19:39. The town clerk says the matter “will be settled according to the law of the assembly”.",
+   "Acts 20 to 22, as far as the codex goes",
+   "20:3. Paul does not decide to return through Macedonia: “the Spirit told him” to return.",
+   "20:4. Bezae gives a name and a city to one of the companions: “Eutychus, of the Ephesians”.",
+   "20:15. The ship “put in at Trogyllium”, a port the other Bibles do not mention.",
+   "20:16. Paul passes Ephesus by because he feared that “a delay might befall him”.",
+   "20:31. To the three years of warning the Ephesians with tears, Bezae adds: “for three years and even more”.",
+   "21:1. To the route to Patara, Bezae adds a port: “and Myra”.",
+   "21:16. Mnason did not live in Jerusalem: “when we came to a certain village, we stayed with” him.",
+   "This passage falls in one of the gaps in Bezae's Greek and survives only in the Latin of the same codex.",
+   "21:22. Bezae explains the urgency: “The multitude must come together, for” they will hear that you have come.",
+   "22:29. Here Codex Bezae ends. Clark notes it with a single line: all the rest of the codex is missing.",
+   "What is not in Bezae and is often attributed to it",
+   "For chapters 23 to 28 of Acts there is no text of Bezae, and the Western readings of that part come from other witnesses: the Latin palimpsest of Fleury, the margin of the Harclean version in Syriac, and a few Greek minuscules. The two most often cited are the expanded ending of 28:31 and the centurion who hands the prisoners over to the commander of the camp, in 28:16. They are Western, yes, but they are not from Bezae."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>

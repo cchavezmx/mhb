@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Biblia Pauperum — Museo Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F3EEE6;--claro:#FCF8F1;--tinta:#201C1A;--cabecera:#6B2A22;--acento:#B08A2E;--marca:rgba(176,138,46,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:40rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  
+  .lep{flex:none;display:flex;align-items:center}.lep i{display:block;width:20px;height:58px;background:var(--acento)}.lep i:nth-child(1){transform:skewY(12deg)}.lep i:nth-child(2){transform:skewY(-12deg);opacity:.75}.lep i:nth-child(3){transform:skewY(12deg)}
+
+  
+  
+  
+  main{padding:0 1.4rem}
+  .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 1.2rem}
+  .idiomas button{font:inherit;font-size:.88em;padding:.6rem 1rem;min-height:48px;
+    background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);border-radius:2px;cursor:pointer}
+  .idiomas button[aria-pressed="true"]{background:var(--cabecera);color:var(--claro);border-color:var(--cabecera)}
+  .idiomas button:focus-visible,.control:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+  .mandos{display:flex;gap:.6rem;align-items:center;margin:0 0 1.8rem}
+  .control{font:inherit;font-size:1em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
+  .control[hidden]{display:none}
+  .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
+  p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
+  p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media (prefers-reduced-motion:reduce){p.parrafo{transition:none}}
+</style>
+  <link rel="stylesheet" href="../menu-nav.css">
+  <script src="../menu-nav.js" defer></script>
+</head>
+<body>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+<div class="hoja">
+<header>
+  <div class="lep" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div>
+    <p class="sala" id="ui-sala"></p>
+    <h1 id="ui-titulo"></h1>
+    <p class="siglo" id="ui-siglo"></p>
+  </div>
+</header>
+<main>
+  <div class="idiomas" id="idiomas" role="group" aria-label="Idioma"></div>
+  <div class="mandos">
+    <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
+    <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
+  </div>
+  <p class="aviso" id="ui-aviso" hidden></p>
+  <div id="texto"></div>
+</main>
+<footer id="ui-pie">Museo Historia de la Biblia</footer>
+</div>
+<script>
+// Si pone aquí la URL de un MP3, esa voz sustituye a la del teléfono.
+const GRABACIONES = { es:"", en:"", fr:"", de:"", it:"" };
+const GUIA = {
+ "es": {
+  "nombre": "Español",
+  "voz": "es-MX",
+  "ui": {
+   "sala": "Leporello · Cara 29 · Museo Historia de la Biblia",
+   "titulo": "La Biblia Pauperum",
+   "siglo": "Tres costados abiertos en una sola página",
+   "play": "Escuchar",
+   "stop": "Detener",
+   "pie": "Museo Historia de la Biblia",
+   "aviso": "Este teléfono no tiene voz en español. Puede leer el texto."
+  },
+  "t": [
+   "La página está armada en tres: al centro un hecho del Evangelio, a los lados dos escenas algo menores del Antiguo Testamento que lo anunciaban, y en los bordes cuatro profetas sosteniendo rollos con la cita de sus propios libros. Cada una de las tres escenas lleva además su verso en latín. Siete piezas por hoja, todas talladas en la misma tabla de madera.",
+   "El ejemplo que suele darse dice en qué consiste el método. Al centro, el soldado romano atravesando con la lanza el costado de Jesús en la cruz. A un lado, Eva saliendo del costado de Adán. Al otro, Moisés golpeando la roca para que salga el agua. Tres costados abiertos, y de los tres sale vida.",
+   "El que miraba esa hoja no tenía que saber leer para entender que lo del Calvario ya estaba dicho dos veces antes. Eso es el tipo y el antitipo puestos a la vista.",
+   "El nombre engaña. Biblia de los pobres suena a libro popular, y no lo era: los ejemplares baratos los podía comprar un cura de parroquia, no un campesino. El pobre no era el dueño del libro, era el que lo veía abierto cuando el cura predicaba.",
+   "Los manuscritos más antiguos de este tipo se hicieron en Baviera y en Austria en el siglo XIV. Los libros xilográficos, tallados en tabla, se hicieron sobre todo en los Países Bajos y en Alemania, y el de cincuenta partes entre 1480 y 1495. La primera edición con tipos móviles salió en alemán en Bamberg hacia 1462, de la imprenta de Albrecht Pfister, y en total se conocen unas dieciocho ediciones incunables.",
+   "Y ese nombre vuelve a salir dos vitrinas más adelante, aunque no como uno esperaría. A Albrecht Pfister se le propuso durante mucho tiempo como el impresor de la Biblia de 36 líneas de la cara 31, y hace ya casi un siglo que los estudiosos dejaron de creerlo, por una razón sencilla y algo cruel: aquella Biblia está mejor impresa que los primeros trabajos de él. Lo que sí los une, y es más interesante, es la letra. La Biblia de 36 líneas se compuso en Bamberg hacia 1458 con la Donatus-Kalendar, la fuente más antigua de Gutenberg; y los libros fechados que Pfister imprimió a partir de febrero de 1461 prueban que para entonces esa misma fuente ya estaba en sus manos.",
+   "Así que esos tipos de metal tuvieron tres vidas. Gutenberg los cortó en Maguncia hacia 1450 para imprimir una gramática latina y un calendario. Alguien, en Bamberg, compuso con ellos una Biblia entera. Y luego Pfister los usó para meter por primera vez grabados dentro de un libro impreso, y para imprimir en alemán en vez de en latín. Tres oficios distintos y un solo juego de letras, que sobrevivió a los talleres de todos ellos."
+  ]
+ },
+ "en": {
+  "nombre": "English",
+  "voz": "en-GB",
+  "ui": {
+   "sala": "Leporello · Panel 29 · Museum of the History of the Bible",
+   "titulo": "The Biblia Pauperum",
+   "siglo": "Three opened sides on a single page",
+   "play": "Listen",
+   "stop": "Stop",
+   "pie": "Museum of the History of the Bible",
+   "aviso": "This phone has no English voice available. You can read the text instead."
+  },
+  "t": [
+   "The page is built in three parts: in the center an event from the Gospel, on either side two somewhat smaller scenes from the Old Testament that foretold it, and at the edges four prophets holding scrolls with the quotation from their own books. Each of the three scenes also carries its verse in Latin. Seven pieces to a leaf, all carved in the same block of wood.",
+   "The example usually given shows what the method consists of. In the center, the Roman soldier piercing the side of Jesus on the cross with his spear. On one side, Eve coming out of Adam's side. On the other, Moses striking the rock so that the water flows. Three opened sides, and from all three comes life.",
+   "Whoever looked at that leaf did not need to know how to read to understand that what happened on Calvary had already been said twice before. That is type and antitype set in plain view.",
+   "The name is misleading. Bible of the poor sounds like a popular book, and it was not: the cheap copies could be bought by a parish priest, not by a peasant. The poor man was not the owner of the book; he was the one who saw it open when the priest preached.",
+   "The oldest manuscripts of this kind were made in Bavaria and Austria in the fourteenth century. The block books, carved in wood, were made mainly in the Low Countries and Germany, and the fifty-leaf edition between 1480 and 1495. The first edition with movable type came out in German in Bamberg around 1462, from the press of Albrecht Pfister, and in all some eighteen incunable editions are known.",
+   "And that name comes up again two display cases further on, though not as one would expect. Albrecht Pfister was long put forward as the printer of the 36-line Bible on panel 31, and for almost a century now scholars have stopped believing it, for a simple and somewhat cruel reason: that Bible is better printed than his early work. What does connect them, and it is more interesting, is the typeface. The 36-line Bible was set in Bamberg around 1458 with the Donatus-Kalendar type, Gutenberg's oldest; and the dated books Pfister printed from February 1461 on prove that by then that same type was in his hands.",
+   "So those metal types had three lives. Gutenberg cut them in Mainz around 1450 to print a Latin grammar and a calendar. Someone, in Bamberg, set an entire Bible with them. And then Pfister used them to put woodcut pictures inside a printed book for the first time, and to print in German instead of Latin. Three different trades and a single set of letters, which outlived the workshops of all of them."
+  ]
+ }
+};
+
+const $ = id => document.getElementById(id);
+let actual = "es", audio = null;
+function mhbIdioma(){ return actual; }
+
+function pintarIdiomas(){
+  $("idiomas").innerHTML = "";
+  Object.keys(GUIA).forEach(k=>{
+    const b = document.createElement("button");
+    b.textContent = GUIA[k].nombre;
+    b.setAttribute("aria-pressed", k===actual);
+    b.onclick = ()=>{ detener(); actual = k; pintar(); };
+    $("idiomas").appendChild(b);
+  });
+}
+function pintar(){
+  const g = GUIA[actual];
+  document.documentElement.lang = actual;
+  $("ui-sala").textContent = g.ui.sala;
+  $("ui-titulo").textContent = g.ui.titulo;
+  $("ui-siglo").textContent = g.ui.siglo;
+  $("ui-play").textContent = g.ui.play;
+  $("ui-stop").textContent = g.ui.stop;
+  $("ui-pie").textContent = g.ui.pie;
+  $("ui-aviso").hidden = true;
+  $("texto").innerHTML = "";
+  g.t.forEach((p,i)=>{
+    const el = document.createElement("p");
+    el.className = "parrafo"; el.id = "p"+i; el.textContent = p;
+    $("texto").appendChild(el);
+  });
+  pintarIdiomas();
+}
+function marcar(i){
+  document.querySelectorAll(".parrafo.sonando").forEach(e=>e.classList.remove("sonando"));
+  if(i>=0){ const el = $("p"+i); if(el) el.classList.add("sonando"); }
+}
+function detener(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(audio){ audio.pause(); audio = null; }
+  marcar(-1);
+  $("btn-stop").hidden = true;
+  $("btn-play").hidden = false;
+}
+
+// Preferencias de voz: primero la región (México), luego el timbre masculino.
+const REGION = { es:["es-MX","es-US","es-419","es"], en:["en-US","en-GB","en"], fr:["fr-FR","fr"], de:["de-DE","de"], it:["it-IT","it"] };
+const HOMBRES = ["juan","jorge","diego","carlos","miguel","male","hombre","masculino","alex","aaron","daniel","fred","thomas","nicolas","mathieu","markus","yannick","hans","stefan","luca","federico","cosimo","alessio"];
+const MUJERES = ["paulina","monica","mónica","angelica","angélica","esperanza","marisol","samantha","karen","moira","tessa","amelie","amélie","audrey","anna","petra","katja","alice","elsa","female","mujer","femenino"];
+
+function elegirVoz(codigo){
+  const vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []);
+  if(!vs.length) return null;
+  const base = codigo.slice(0,2);
+  for(const reg of (REGION[base] || [base])){
+    const cand = vs.filter(v => v.lang.replace("_","-").toLowerCase().startsWith(reg.toLowerCase()));
+    if(!cand.length) continue;
+    const h = cand.find(v => HOMBRES.some(n => v.name.toLowerCase().includes(n)));
+    if(h) return h;
+    const neutra = cand.find(v => !MUJERES.some(n => v.name.toLowerCase().includes(n)));
+    return neutra || cand[0];
+  }
+  return null;
+}
+function hayVoz(codigo){
+  if(!window.speechSynthesis) return false;
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return true;
+  return vs.some(v => v.lang.slice(0,2) === codigo.slice(0,2));
+}
+function escuchar(){
+  const g = GUIA[actual];
+  detener();
+  $("btn-play").hidden = true;
+  $("btn-stop").hidden = false;
+  if(GRABACIONES[actual]){
+    audio = new Audio(GRABACIONES[actual]);
+    audio.onended = detener;
+    audio.play();
+    return;
+  }
+  if(!window.speechSynthesis || !hayVoz(g.voz)){
+    $("ui-aviso").textContent = g.ui.aviso;
+    $("ui-aviso").hidden = false;
+    detener();
+    return;
+  }
+  const vozElegida = elegirVoz(g.voz);
+  g.t.forEach((p,i)=>{
+    const u = new SpeechSynthesisUtterance(p);
+    u.lang = g.voz; u.rate = 0.92;
+    if(vozElegida) u.voice = vozElegida;
+    u.onstart = ()=>marcar(i);
+    if(i===g.t.length-1) u.onend = detener;
+    speechSynthesis.speak(u);
+  });
+}
+$("btn-play").onclick = escuchar;
+$("btn-stop").onclick = detener;
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = ()=>{};
+pintar();
+</script>
+</body>
+</html>
