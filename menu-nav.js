@@ -623,11 +623,11 @@
   ];
 
   var UI = {
-    es: { indice: 'Inicio', ant: 'Anterior', sig: 'Siguiente', ir: 'Ir a', de: 'de' },
-    en: { indice: 'Home', ant: 'Previous', sig: 'Next', ir: 'Go to', de: 'of' },
-    fr: { indice: 'Accueil', ant: 'Précédent', sig: 'Suivant', ir: 'Aller à', de: 'sur' },
-    de: { indice: 'Start', ant: 'Zurück', sig: 'Weiter', ir: 'Gehe zu', de: 'von' },
-    it: { indice: 'Inizio', ant: 'Precedente', sig: 'Successivo', ir: 'Vai a', de: 'di' }
+    es: { indice: 'Inicio', ant: 'Anterior', sig: 'Siguiente', ir: 'Ir a', de: 'de', planos: 'Planos', planosLabel: 'Ver planos del museo' },
+    en: { indice: 'Home', ant: 'Previous', sig: 'Next', ir: 'Go to', de: 'of', planos: 'Map', planosLabel: 'View museum floor plan' },
+    fr: { indice: 'Accueil', ant: 'Précédent', sig: 'Suivant', ir: 'Aller à', de: 'sur', planos: 'Plans', planosLabel: 'Voir les plans du musée' },
+    de: { indice: 'Start', ant: 'Zurück', sig: 'Weiter', ir: 'Gehe zu', de: 'von', planos: 'Pläne', planosLabel: 'Museumpläne anzeigen' },
+    it: { indice: 'Inizio', ant: 'Precedente', sig: 'Successivo', ir: 'Vai a', de: 'di', planos: 'Piante', planosLabel: 'Vedere le piante del museo' }
   };
 
   // Intentar detectar idioma activo desde el script de la página (si existe)
@@ -683,6 +683,12 @@
     var enInicio = idx === 0;
     html += '<a class="mhb-nav-btn" id="mhb-inicio" href="' + href(RUTAS_ACTIVAS[0].f) + '" aria-label="' + esc(u.indice) + '">' +
             '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v8h-5v-5h-2v5H6v-8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
+            '</a>';
+
+    // Planos del museo (global)
+    html += '<a class="mhb-nav-btn" id="mhb-planos" href="/planos.html" aria-label="' + esc(u.planosLabel) + '" title="' + esc(u.planosLabel) + '">' +
+            '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>' +
+            '<span style="font-size:0.9em;margin-left:.3rem">' + esc(u.planos) + '</span>' +
             '</a>';
 
     // Anterior

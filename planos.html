@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos del museo — Museo de Historia de la Biblia</title>
+<style>
+  :root{ --fondo:#F2EFE7;--claro:#FBF8F1;--tinta:#1F1E1B;--cabecera:#2B2A28;--acento:#A8832C;--marca:rgba(168,131,44,.28); }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
+    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+  .hoja{max-width:48rem;margin:0 auto;padding:0 0 4rem}
+  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+         display:flex;gap:1.3rem;align-items:center}
+  .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
+  h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
+  .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
+  .emb{flex:none;width:64px;height:64px;border:2px solid var(--acento);border-radius:4px}
+  main{padding:0 1.4rem}
+  h2{font-size:1.25em;margin:2rem 0 1rem;font-weight:600}
+  .plano{margin:1.2rem 0 1.8rem;background:var(--claro);border:1px solid rgba(40,32,25,.18);border-radius:4px;overflow:hidden}
+  .plano iframe, .plano object{width:100%;height:60vh;border:0;display:block}
+  .plano .no-pdf{padding:2rem 1.4rem;text-align:center}
+  .plano .no-pdf a{display:inline-block;margin-top:1rem;padding:.85rem 1.5rem;background:var(--acento);color:#FFF6E6;border-radius:2px;text-decoration:none;font-size:.95em}
+  .mandos{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+  .control{font:inherit;font-size:.95em;display:inline-flex;align-items:center;gap:.55rem;
+    padding:.7rem 1.2rem;min-height:48px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer;text-decoration:none}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35)}
+  .qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:1.5rem 0 2.5rem}
+  .qr-card{background:var(--claro);border:1px solid rgba(40,32,25,.18);border-radius:4px;padding:1.4rem;text-align:center}
+  .qr-card h3{font-size:1.1em;margin:0 0 1rem;font-weight:600}
+  .qr-card svg, .qr-card img{display:block;margin:0 auto 1rem;width:200px;height:200px;background:#fff;padding:.5rem;border:1px solid rgba(40,32,25,.12)}
+  .qr-card p{font-size:.85em;color:#7a5c3e;margin:0}
+  .qr-card .placeholder{color:#a53c2c;font-size:.9em}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
+         font-size:.8em;font-style:italic;color:#7a5c3e}
+  @media(max-width:600px){
+    .plano iframe,.plano object{height:50vh}
+    .qr-card svg,.qr-card img{width:160px;height:160px}
+  }
+</style>
+<link rel="stylesheet" href="menu-nav.css">
+<script src="menu-nav.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<div class="hoja">
+<header>
+  <div class="emb" aria-hidden="true"></div>
+  <div>
+    <p class="sala">Museo de Historia de la Biblia</p>
+    <h1>Planos del museo</h1>
+    <p class="siglo">Plano de la exposición y modelo del recorrido</p>
+  </div>
+</header>
+  <div class="progreso"><i id="mhb-barra"></i></div>
+  <nav class="mhb-nav" id="mhb-nav" aria-label="Navegación"></nav>
+
+<main>
+  <h2>Plano de la exposición</h2>
+  <div class="mandos">
+    <a class="control" href="MUSEO/Museo%20de%20la%20Biblia%202019%20(2).pdf" download>⬇ Descargar plano</a>
+  </div>
+  <div class="plano" id="plano-expo">
+    <object data="MUSEO/Museo%20de%20la%20Biblia%202019%20(2).pdf" type="application/pdf">
+      <div class="no-pdf">
+        <p>Su navegador no puede mostrar el PDF.</p>
+        <a href="MUSEO/Museo%20de%20la%20Biblia%202019%20(2).pdf" download>Descargar plano de la exposición</a>
+      </div>
+    </object>
+  </div>
+
+  <h2>Modelo del recorrido</h2>
+  <div class="mandos">
+    <a class="control" href="MUSEO/MUSEO%20DE%20LA%20BIBLIA%202019-Model%20(2).pdf" download>⬇ Descargar modelo</a>
+  </div>
+  <div class="plano" id="plano-modelo">
+    <object data="MUSEO/MUSEO%20DE%20LA%20BIBLIA%202019-Model%20(2).pdf" type="application/pdf">
+      <div class="no-pdf">
+        <p>Su navegador no puede mostrar el PDF.</p>
+        <a href="MUSEO/MUSEO%20DE%20LA%20BIBLIA%202019-Model%20(2).pdf" download>Descargar modelo del recorrido</a>
+      </div>
+    </object>
+  </div>
+
+  <h2>Códigos QR</h2>
+  <div class="qr-grid">
+    <div class="qr-card">
+      <h3>Planos del museo</h3>
+      <div id="qr-planos"></div>
+      <p>Apunta a esta página para ver los planos desde el teléfono.</p>
+    </div>
+    <div class="qr-card">
+      <h3>Ubicación de la iglesia</h3>
+      <img src="qrgeojson.jpeg" alt="Código QR con la ubicación de la iglesia en Google Maps" width="200" height="200" style="width:100%;max-width:200px;height:auto;">
+      <p><a href="https://maps.app.goo.gl/8rLD6wRaoUv5fwzk8?g_st=ac" target="_blank" rel="noopener">Abrir ubicación en Google Maps</a></p>
+    </div>
+  </div>
+</main>
+<footer>Museo de Historia de la Biblia</footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  var UBI_URL = 'https://maps.app.goo.gl/8rLD6wRaoUv5fwzk8?g_st=ac';
+
+  function renderQR(id, text){
+    var container = document.getElementById(id);
+    if(!container) return;
+    if(!text){
+      container.innerHTML = '<p class="placeholder">Falta la URL</p>';
+      return;
+    }
+    if(typeof QRCode === 'undefined'){
+      container.innerHTML = '<p class="placeholder">Cargando generador de QR…</p>';
+      return;
+    }
+    container.innerHTML = '';
+    new QRCode(container, {
+      text: text,
+      width: 200,
+      height: 200,
+      colorDark : '#1F1E1B',
+      colorLight : '#ffffff',
+      correctLevel : QRCode.CorrectLevel.M
+    });
+  }
+
+  function init(){
+    var base = location.origin + location.pathname.replace(/[^\/]+$/, '');
+    renderQR('qr-planos', base + 'planos.html');
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
