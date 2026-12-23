@@ -21,10 +21,10 @@
   h2{font-size:1.25em;margin:2rem 0 1rem;font-weight:600}
 
   .visor{margin:1.2rem 0 1.8rem;background:var(--claro);border:1px solid rgba(40,32,25,.18);border-radius:4px;overflow:hidden}
-  .visor-canvas{position:relative;width:100%;height:60vh;overflow:auto;touch-action:pan-x pan-y;background:#e8e4db;cursor:grab}
+  .visor-canvas{position:relative;width:100%;height:60vh;overflow:auto;touch-action:pan-x pan-y;background:#e8e4db;cursor:grab;scroll-behavior:auto}
   .visor-canvas:active{cursor:grabbing}
-  .visor-canvas canvas{display:block;margin:0 auto;max-width:none}
-  .visor-canvas.grabbing canvas{pointer-events:none}
+  .visor-canvas img{display:block;margin:0 auto;max-width:none;user-select:none;-webkit-user-drag:none}
+  .visor-canvas.grabbing img{pointer-events:none}
   .visor-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.7rem 1rem;background:#fbf8f1;border-bottom:1px solid rgba(40,32,25,.12)}
   .visor-bar button,.visor-bar a{font:inherit;font-size:.85em;min-height:40px;padding:0 .7rem;background:transparent;color:var(--tinta);border:1px solid rgba(40,32,25,.25);border-radius:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
   .visor-bar button:disabled{opacity:.4;cursor:not-allowed}
@@ -51,7 +51,6 @@
 </style>
 <link rel="stylesheet" href="menu-nav.css">
 <script src="menu-nav.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
@@ -70,38 +69,36 @@
 <main>
   <h2>Plano de la exposición</h2>
   <div class="mandos">
-    <a class="control" href="MUSEO/Museo%20de%20la%20Biblia%202019%20(2).pdf" download>⬇ Descargar plano</a>
+    <a class="control" href="img/planos/plano-expo-1.png" download>⬇ Descargar imagen</a>
   </div>
-  <div class="visor" id="visor-expo" data-pdf="MUSEO/Museo%20de%20la%20Biblia%202019%20(2).pdf">
+  <div class="visor" id="visor-expo" data-img="img/planos/plano-expo-1.png">
     <div class="visor-bar">
-      <button type="button" class="btn-ant" aria-label="Página anterior">‹</button>
-      <span class="pagina">1 / 1</span>
-      <button type="button" class="btn-sig" aria-label="Página siguiente">›</button>
-      <span class="espaciador"></span>
       <button type="button" class="btn-menos" aria-label="Alejar">−</button>
       <span class="zoom">100%</span>
       <button type="button" class="btn-mas" aria-label="Acercar">+</button>
+      <span class="espaciador"></span>
       <button type="button" class="btn-reset" aria-label="Ajustar a la pantalla">Ajustar</button>
     </div>
-    <div class="visor-canvas" tabindex="0"></div>
+    <div class="visor-canvas" tabindex="0">
+      <img src="img/planos/plano-expo-1.png" alt="Plano de la exposición del museo" loading="lazy">
+    </div>
   </div>
 
   <h2>Modelo del recorrido</h2>
   <div class="mandos">
-    <a class="control" href="MUSEO/MUSEO%20DE%20LA%20BIBLIA%202019-Model%20(2).pdf" download>⬇ Descargar modelo</a>
+    <a class="control" href="img/planos/plano-modelo-1.png" download>⬇ Descargar imagen</a>
   </div>
-  <div class="visor" id="visor-modelo" data-pdf="MUSEO/MUSEO%20DE%20LA%20BIBLIA%202019-Model%20(2).pdf">
+  <div class="visor" id="visor-modelo" data-img="img/planos/plano-modelo-1.png">
     <div class="visor-bar">
-      <button type="button" class="btn-ant" aria-label="Página anterior">‹</button>
-      <span class="pagina">1 / 1</span>
-      <button type="button" class="btn-sig" aria-label="Página siguiente">›</button>
-      <span class="espaciador"></span>
       <button type="button" class="btn-menos" aria-label="Alejar">−</button>
       <span class="zoom">100%</span>
       <button type="button" class="btn-mas" aria-label="Acercar">+</button>
+      <span class="espaciador"></span>
       <button type="button" class="btn-reset" aria-label="Ajustar a la pantalla">Ajustar</button>
     </div>
-    <div class="visor-canvas" tabindex="0"></div>
+    <div class="visor-canvas" tabindex="0">
+      <img src="img/planos/plano-modelo-1.png" alt="Modelo del recorrido del museo" loading="lazy">
+    </div>
   </div>
 
   <h2>Códigos QR</h2>
@@ -151,106 +148,79 @@
     renderQR('qr-planos', base + 'planos.html');
   }
 
-  function VisorPDF(el){
+  function VisorImagen(el){
     this.el = el;
-    this.url = el.dataset.pdf;
     this.canvasEl = el.querySelector('.visor-canvas');
-    this.paginaEl = el.querySelector('.pagina');
+    this.img = el.querySelector('img');
     this.zoomEl = el.querySelector('.zoom');
-    this.btnAnt = el.querySelector('.btn-ant');
-    this.btnSig = el.querySelector('.btn-sig');
     this.btnMas = el.querySelector('.btn-mas');
     this.btnMenos = el.querySelector('.btn-menos');
     this.btnReset = el.querySelector('.btn-reset');
-    this.pdf = null;
-    this.paginaActual = 1;
+    this.nivelZoom = 0;
     this.escala = 1;
     this.escalaBase = 1;
-    this.nivelZoom = 0;
-    this.canvas = null;
-    this.ctx = null;
-
+    this.naturalWidth = 0;
+    this.naturalHeight = 0;
     this.init();
   }
 
-  VisorPDF.prototype.init = function(){
+  VisorImagen.prototype.init = function(){
     var self = this;
-    if(!this.url){
-      this.mostrarError('No se encontró el PDF.');
+    if(!this.img){
+      this.mostrarError('No se encontró la imagen.');
       return;
-    }
-    if(typeof pdfjsLib === 'undefined'){
-      this.mostrarError('Cargando visor de PDF…');
-      setTimeout(function(){ self.init(); }, 500);
-      return;
-    }
-    if(!this.canvas){
-      this.canvas = document.createElement('canvas');
-      this.ctx = this.canvas.getContext('2d');
-      this.canvasEl.innerHTML = '';
-      this.canvasEl.appendChild(this.canvas);
     }
 
-    this.btnAnt.onclick = function(){ self.irPagina(self.paginaActual - 1); };
-    this.btnSig.onclick = function(){ self.irPagina(self.paginaActual + 1); };
+    function onLoad(){
+      self.naturalWidth = self.img.naturalWidth;
+      self.naturalHeight = self.img.naturalHeight;
+      self.calcularEscalaBase();
+      self.nivelZoom = 0;
+      self.render();
+    }
+
+    if(this.img.complete && this.img.naturalWidth){
+      onLoad();
+    } else {
+      this.img.onload = onLoad;
+      this.img.onerror = function(){ self.mostrarError('No se pudo cargar la imagen.'); };
+    }
+
     this.btnMas.onclick = function(){ self.ajustarZoom(1); };
     this.btnMenos.onclick = function(){ self.ajustarZoom(-1); };
-    this.btnReset.onclick = function(){ self.nivelZoom = 0; self.render(); };
+    this.btnReset.onclick = function(){ self.calcularEscalaBase(); self.nivelZoom = 0; self.render(); };
     this.canvasEl.addEventListener('wheel', function(e){ self.onWheel(e); }, { passive: false });
     this.arrastrar();
-
-    var loadingTask = pdfjsLib.getDocument(this.url);
-    loadingTask.promise.then(function(pdf){
-      self.pdf = pdf;
-      self.paginaActual = 1;
-      self.calcularEscalaBase().then(function(){
-        self.render();
-      });
-    }).catch(function(err){
-      self.mostrarError('No se pudo cargar el PDF. Puede descargarlo arriba.');
-      console.error(err);
-    });
   };
 
-  VisorPDF.prototype.mostrarError = function(msg){
+  VisorImagen.prototype.mostrarError = function(msg){
     this.canvasEl.innerHTML = '<div class="visor-mensaje"><p>' + msg + '</p></div>';
   };
 
-  VisorPDF.prototype.calcularEscalaBase = function(){
-    var self = this;
-    return this.pdf.getPage(1).then(function(page){
-      var viewport = page.getViewport({ scale: 1 });
-      var maxAncho = self.canvasEl.clientWidth - 24;
-      self.escalaBase = maxAncho / viewport.width;
-      if(self.escalaBase > 2.5) self.escalaBase = 2.5;
-      if(self.escalaBase < 0.5) self.escalaBase = 0.5;
-    });
+  VisorImagen.prototype.calcularEscalaBase = function(){
+    if(!this.naturalWidth) return;
+    var pad = 24;
+    var maxAncho = this.canvasEl.clientWidth - pad;
+    this.escalaBase = maxAncho / this.naturalWidth;
+    if(this.escalaBase > 2.5) this.escalaBase = 2.5;
+    if(this.escalaBase < 0.2) this.escalaBase = 0.2;
   };
 
-  VisorPDF.prototype.irPagina = function(n){
-    if(!this.pdf) return;
-    if(n < 1) n = 1;
-    if(n > this.pdf.numPages) n = this.pdf.numPages;
-    if(n === this.paginaActual) return;
-    this.paginaActual = n;
-    this.render();
-  };
-
-  VisorPDF.prototype.ajustarZoom = function(delta){
+  VisorImagen.prototype.ajustarZoom = function(delta){
     this.nivelZoom += delta;
     if(this.nivelZoom < -3) this.nivelZoom = -3;
     if(this.nivelZoom > 5) this.nivelZoom = 5;
     this.render();
   };
 
-  VisorPDF.prototype.onWheel = function(e){
+  VisorImagen.prototype.onWheel = function(e){
     if(e.ctrlKey || e.metaKey || e.altKey){
       e.preventDefault();
       this.ajustarZoom(e.deltaY > 0 ? -1 : 1);
     }
   };
 
-  VisorPDF.prototype.arrastrar = function(){
+  VisorImagen.prototype.arrastrar = function(){
     var self = this;
     var isDown = false, startX, startY, scrollLeft, scrollTop;
     this.canvasEl.addEventListener('mousedown', function(e){
@@ -276,32 +246,17 @@
     });
   };
 
-  VisorPDF.prototype.render = function(){
-    var self = this;
-    if(!this.pdf) return;
+  VisorImagen.prototype.render = function(){
+    if(!this.naturalWidth) return;
     var escala = this.escalaBase * Math.pow(1.25, this.nivelZoom);
     this.escala = escala;
-    this.pdf.getPage(this.paginaActual).then(function(page){
-      var viewport = page.getViewport({ scale: escala });
-      self.canvas.width = Math.floor(viewport.width);
-      self.canvas.height = Math.floor(viewport.height);
-      self.canvas.style.width = viewport.width + 'px';
-      self.canvas.style.height = viewport.height + 'px';
-      var renderContext = {
-        canvasContext: self.ctx,
-        viewport: viewport
-      };
-      page.render(renderContext).promise.then(function(){
-        self.paginaEl.textContent = self.paginaActual + ' / ' + self.pdf.numPages;
-        self.zoomEl.textContent = Math.round(escala * 100) + '%';
-        self.btnAnt.disabled = self.paginaActual <= 1;
-        self.btnSig.disabled = self.paginaActual >= self.pdf.numPages;
-      });
-    });
+    this.img.style.width = (this.naturalWidth * escala) + 'px';
+    this.img.style.height = (this.naturalHeight * escala) + 'px';
+    this.zoomEl.textContent = Math.round(escala * 100) + '%';
   };
 
   function iniciarVisores(){
-    document.querySelectorAll('.visor').forEach(function(el){ new VisorPDF(el); });
+    document.querySelectorAll('.visor').forEach(function(el){ new VisorImagen(el); });
   }
 
   function init(){
