@@ -39,6 +39,7 @@
     padding:.85rem 1.5rem;min-height:52px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer}
   .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35);padding:.85rem 1.1rem}
   .control[hidden]{display:none}
+  .control.mapa{display:inline-flex;gap:.55rem;text-decoration:none;margin-top:.2rem}
   .aviso{font-size:.8em;font-style:italic;margin:-1.2rem 0 1.8rem;color:#7a5c3e}
   p.parrafo{margin:0 0 1.15rem;transition:background-color .25s}
   p.parrafo.sonando{background:var(--marca);box-shadow:0 0 0 .35rem var(--marca)}
@@ -68,6 +69,10 @@
     <button class="control" id="btn-play">▶ <span id="ui-play">Escuchar</span></button>
     <button class="control secundario" id="btn-stop" hidden><span id="ui-stop">Detener</span></button>
   </div>
+  <a class="control mapa" href="/planos.html">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>
+    <span>Ver planos del museo</span>
+  </a>
   <p class="aviso" id="ui-aviso" hidden></p>
   <div id="texto"></div>
 </main>
