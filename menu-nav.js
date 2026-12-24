@@ -642,21 +642,6 @@
   var RUTAS_ACTIVAS = enLeporello ? LEPORELLO_RUTAS : RUTAS;
   var PREFIJO = enLeporello ? '/leporello/' : '';
 
-  // Inyectar Tailwind CDN si no está presente (sin preflight para no romper estilos existentes)
-  function injectTailwind() {
-    if (document.getElementById('mhb-tailwind')) return;
-    var script = document.createElement('script');
-    script.id = 'mhb-tailwind';
-    script.src = 'https://cdn.tailwindcss.com';
-    script.defer = true;
-    document.head.appendChild(script);
-
-    var config = document.createElement('script');
-    config.textContent = 'tailwind.config = { corePlugins: { preflight: false } };';
-    document.head.appendChild(config);
-  }
-  injectTailwind();
-
   function archivoActual() {
     var p = location.pathname;
     // Leporello index sin barra final
@@ -698,50 +683,46 @@
     var total = RUTAS_ACTIVAS.length - 1; // sin contar index.html
     var enInicio = idx === 0;
 
-    var btnBase = 'inline-flex items-center justify-center h-10 w-10 rounded-lg border border-stone-700 bg-stone-800 text-amber-100 transition hover:bg-stone-700 hover:border-stone-600 focus:outline-none focus:ring-2 focus:ring-amber-500';
-    var btnDisabled = 'inline-flex items-center justify-center h-10 w-10 rounded-lg border border-stone-800 bg-stone-900 text-stone-500 opacity-50 cursor-not-allowed';
-    var selectClass = 'flex-1 min-w-0 h-10 px-3 rounded-lg border border-stone-700 bg-stone-800 text-amber-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer';
-
     var html = '';
-    html += '<div class="flex items-center gap-2 px-3 py-2 bg-stone-900 border-b border-stone-800 sticky top-0 z-50 shadow-sm">';
+    html += '<div class="mhb-nav-wrap">';
 
     // Inicio
-    html += '<a class="' + btnBase + '" href="' + href(RUTAS_ACTIVAS[0].f) + '" aria-label="' + esc(u.indice) + '">' +
+    html += '<a class="mhb-nav-btn mhb-nav-btn--primary" href="' + href(RUTAS_ACTIVAS[0].f) + '" aria-label="' + esc(u.indice) + '">' +
             svgIcon('<path d="M12 3l9 8h-3v8h-5v-5h-2v5H6v-8H3z"/>') + '</a>';
 
     // Planos del museo (global)
-    html += '<a class="' + btnBase + '" href="/planos.html" aria-label="' + esc(u.planosLabel) + '" title="' + esc(u.planosLabel) + '">' +
+    html += '<a class="mhb-nav-btn" href="/planos.html" aria-label="' + esc(u.planosLabel) + '" title="' + esc(u.planosLabel) + '">' +
             svgIcon('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/>') + '</a>';
 
     // Anterior
     if (idx > 0) {
-      html += '<a class="' + btnBase + '" href="' + href(RUTAS_ACTIVAS[idx - 1].f) + '" aria-label="' + esc(u.ant) + '">' +
+      html += '<a class="mhb-nav-btn" href="' + href(RUTAS_ACTIVAS[idx - 1].f) + '" aria-label="' + esc(u.ant) + '">' +
               svgIcon('<path d="M15 18l-6-6 6-6"/>') + '</a>';
     } else {
-      html += '<span class="' + btnDisabled + '" aria-disabled="true" aria-label="' + esc(u.ant) + '">' +
+      html += '<span class="mhb-nav-btn mhb-nav-btn--disabled" aria-disabled="true" aria-label="' + esc(u.ant) + '">' +
               svgIcon('<path d="M15 18l-6-6 6-6"/>') + '</span>';
     }
 
     // Selector
-    html += '<select class="' + selectClass + '" id="mhb-sel" aria-label="' + esc(u.ir) + '">';
+    html += '<select class="mhb-nav-sel" id="mhb-sel" aria-label="' + esc(u.ir) + '">';
     for (var i = 0; i < RUTAS_ACTIVAS.length; i++) {
       var label = RUTAS_ACTIVAS[i].t[idiomaActual] || RUTAS_ACTIVAS[i].t.es;
-      html += '<option value="' + i + '"' + (i === idx ? ' selected' : '') + ' class="bg-stone-800 text-amber-100">' + esc(label) + '</option>';
+      html += '<option value="' + i + '"' + (i === idx ? ' selected' : '') + '>' + esc(label) + '</option>';
     }
     html += '</select>';
 
     // Siguiente
     if (idx < RUTAS_ACTIVAS.length - 1) {
-      html += '<a class="' + btnBase + '" href="' + href(RUTAS_ACTIVAS[idx + 1].f) + '" aria-label="' + esc(u.sig) + '">' +
+      html += '<a class="mhb-nav-btn" href="' + href(RUTAS_ACTIVAS[idx + 1].f) + '" aria-label="' + esc(u.sig) + '">' +
               svgIcon('<path d="M9 18l6-6-6-6"/>') + '</a>';
     } else {
-      html += '<span class="' + btnDisabled + '" aria-disabled="true" aria-label="' + esc(u.sig) + '">' +
+      html += '<span class="mhb-nav-btn mhb-nav-btn--disabled" aria-disabled="true" aria-label="' + esc(u.sig) + '">' +
               svgIcon('<path d="M9 18l6-6-6-6"/>') + '</span>';
     }
 
     // Contador
     var displayPos = enInicio ? '—' : (idx + '/' + total);
-    html += '<span class="text-xs font-medium text-stone-400 tabular-nums w-10 text-center">' + displayPos + '</span>';
+    html += '<span class="mhb-nav-pos">' + displayPos + '</span>';
 
     html += '</div>';
 
@@ -749,7 +730,6 @@
 
     if (barra) {
       var pct = enInicio ? 0 : Math.round((idx / total) * 100);
-      barra.className = 'h-1 bg-amber-500 transition-all duration-200 ease-out';
       barra.style.width = pct + '%';
     }
 
