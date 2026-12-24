@@ -5,48 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos del museo — Museo de Historia de la Biblia</title>
 <style>
-  :root{ --fondo:#F2EFE7;--claro:#FBF8F1;--tinta:#1F1E1B;--cabecera:#2B2A28;--acento:#A8832C;--marca:rgba(168,131,44,.28); }
+  :root{
+    --pergamino:#F6F1E7;
+    --pergamino-oscuro:#EBE4D6;
+    --blanco:#FFFFFF;
+    --tinta:#2B241A;
+    --tinta-sutil:#5C4F3B;
+    --dorado:#A8832C;
+    --dorado-claro:#C9A44F;
+    --sombra:rgba(43,36,26,0.08);
+    --radio:6px;
+    --radio-pill:999px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--fondo);color:var(--tinta);
+  body{margin:0;background:var(--pergamino);color:var(--tinta);
     font-family:"Iowan Old Style",Georgia,"Palatino Linotype",Palatino,serif;
-    font-size:20px;line-height:1.62;-webkit-text-size-adjust:100%;}
+    font-size:19px;line-height:1.6;-webkit-text-size-adjust:100%;}
   .hoja{max-width:48rem;margin:0 auto;padding:0 0 4rem}
-  header{background:var(--cabecera);color:var(--claro);padding:2.2rem 1.4rem 2rem;
+  header{background:var(--tinta);color:var(--pergamino);padding:2.2rem 1.4rem 2rem;
          display:flex;gap:1.3rem;align-items:center}
   .sala{font-size:.78em;margin:0 0 .45rem;opacity:.85}
   h1{font-size:1.8em;line-height:1.12;margin:0;font-weight:600}
   .siglo{margin:.5rem 0 0;font-size:.85em;font-style:italic;opacity:.88}
-  .emb{flex:none;width:64px;height:64px;border:2px solid var(--acento);border-radius:4px}
+  .emb{flex:none;width:64px;height:64px;border:2px solid var(--dorado);border-radius:var(--radio)}
   main{padding:0 1.4rem}
-  h2{font-size:1.25em;margin:2rem 0 1rem;font-weight:600}
+  h2{font-size:1.35em;margin:2.2rem 0 1rem;font-weight:600}
 
-  .visor{margin:1.2rem 0 1.8rem;background:var(--claro);border:1px solid rgba(40,32,25,.18);border-radius:4px;overflow:hidden}
-  .visor-canvas{position:relative;width:100%;height:60vh;overflow:auto;touch-action:pan-x pan-y;background:#e8e4db;cursor:grab;scroll-behavior:auto}
+  .visor{margin:1rem 0 2rem;background:var(--blanco);border:1px solid rgba(43,36,26,.12);border-radius:var(--radio);overflow:hidden;box-shadow:0 4px 14px var(--sombra)}
+  .visor-canvas{position:relative;width:100%;height:60vh;overflow:auto;touch-action:pan-x pan-y;background:#E8E3D8;cursor:grab;scroll-behavior:auto}
   .visor-canvas:active{cursor:grabbing}
   .visor-canvas img{display:block;margin:0 auto;max-width:none;user-select:none;-webkit-user-drag:none}
   .visor-canvas.grabbing img{pointer-events:none}
-  .visor-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.7rem 1rem;background:#fbf8f1;border-bottom:1px solid rgba(40,32,25,.12)}
-  .visor-bar button,.visor-bar a{font:inherit;font-size:.85em;min-height:40px;padding:0 .7rem;background:transparent;color:var(--tinta);border:1px solid rgba(40,32,25,.25);border-radius:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+  .visor-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.65rem 1rem;background:var(--pergamino-oscuro);border-bottom:1px solid rgba(43,36,26,.08)}
+  .visor-bar button,.visor-bar a{font:inherit;font-size:.85em;min-height:38px;padding:0 .75rem;background:var(--blanco);color:var(--tinta);border:1px solid rgba(43,36,26,.18);border-radius:var(--radio);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;transition:all .15s ease}
+  .visor-bar button:hover,.visor-bar a:hover{border-color:var(--dorado);color:var(--dorado)}
   .visor-bar button:disabled{opacity:.4;cursor:not-allowed}
-  .visor-bar .zoom{font-size:.9em;min-width:5.5ch;text-align:center;border:none;background:transparent}
+  .visor-bar .zoom{font-size:.85em;min-width:5ch;text-align:center;border:none;background:transparent;color:var(--tinta-sutil)}
   .visor-bar .espaciador{flex:1}
   .visor-mensaje{padding:2rem 1.4rem;text-align:center}
 
   .mandos{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
   .control{font:inherit;font-size:.95em;display:inline-flex;align-items:center;gap:.55rem;
-    padding:.7rem 1.2rem;min-height:48px;background:var(--acento);color:#FFF6E6;border:none;border-radius:2px;cursor:pointer;text-decoration:none}
-  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(40,32,25,.35)}
-  .qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:1.5rem 0 2.5rem}
-  .qr-card{background:var(--claro);border:1px solid rgba(40,32,25,.18);border-radius:4px;padding:1.4rem;text-align:center}
-  .qr-card h3{font-size:1.1em;margin:0 0 1rem;font-weight:600}
-  .qr-card svg, .qr-card img{display:block;margin:0 auto 1rem;width:200px;height:200px;background:#fff;padding:.5rem;border:1px solid rgba(40,32,25,.12)}
-  .qr-card p{font-size:.85em;color:#7a5c3e;margin:0}
+    padding:.75rem 1.3rem;min-height:48px;background:var(--dorado);color:var(--blanco);border:none;border-radius:var(--radio-pill);cursor:pointer;text-decoration:none;font-weight:600;transition:all .15s ease}
+  .control:hover{background:var(--dorado-claro)}
+  .control.secundario{background:transparent;color:var(--tinta);border:1.5px solid rgba(43,36,26,.25)}
+  .control.secundario:hover{border-color:var(--dorado);color:var(--dorado);background:transparent}
+  .hint{font-size:.85em;font-style:italic;color:var(--tinta-sutil);margin:-.5rem 0 1.2rem}
+
+  .qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin:1.5rem 0 2.5rem}
+  .qr-card{background:var(--blanco);border:1px solid rgba(43,36,26,.12);border-radius:var(--radio);padding:1.5rem 1.2rem;text-align:center;box-shadow:0 4px 14px var(--sombra)}
+  .qr-card h3{font-size:1.15em;margin:0 0 1rem;font-weight:600}
+  .qr-card img{display:block;margin:0 auto 1rem;width:200px;height:auto;max-width:100%;border-radius:var(--radio)}
+  .qr-card p{font-size:.85em;color:var(--tinta-sutil);margin:0}
+  .qr-card a{color:var(--dorado);text-decoration:none;font-weight:600}
+  .qr-card a:hover{text-decoration:underline}
   .qr-card .placeholder{color:#a53c2c;font-size:.9em}
-  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(40,32,25,.25);
-         font-size:.8em;font-style:italic;color:#7a5c3e}
+  footer{margin:2.8rem 1.4rem 0;padding-top:1.2rem;border-top:1px solid rgba(43,36,26,.15);
+         font-size:.8em;font-style:italic;color:var(--tinta-sutil)}
   @media(max-width:600px){
     .visor-canvas{height:55vh}
-    .qr-card svg,.qr-card img{width:160px;height:160px}
+    .qr-card img{width:160px}
   }
 </style>
 <link rel="stylesheet" href="menu-nav.css">
@@ -71,6 +89,7 @@
   <div class="mandos">
     <a class="control" href="img/planos/plano-expo-1.png" download>⬇ Descargar imagen</a>
   </div>
+  <p class="hint">En el celular usa dos dedos para acercar y moverte por el plano.</p>
   <div class="visor" id="visor-expo" data-img="img/planos/plano-expo-1.png">
     <div class="visor-bar">
       <button type="button" class="btn-menos" aria-label="Alejar">−</button>
@@ -88,6 +107,7 @@
   <div class="mandos">
     <a class="control" href="img/planos/plano-modelo-1.png" download>⬇ Descargar imagen</a>
   </div>
+  <p class="hint">En el celular usa dos dedos para acercar y moverte por el plano.</p>
   <div class="visor" id="visor-modelo" data-img="img/planos/plano-modelo-1.png">
     <div class="visor-bar">
       <button type="button" class="btn-menos" aria-label="Alejar">−</button>
