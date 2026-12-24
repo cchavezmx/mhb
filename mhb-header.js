@@ -43,7 +43,7 @@
     if (!subtitulo && subtituloEl) subtitulo = subtituloEl.textContent;
 
     header.innerHTML =
-      '<img class="mhb-logo" src="' + logoPath() + '" alt="Museo de Historia de la Biblia" width="72" height="72">' +
+      '<span class="mhb-logo-wrap"><img class="mhb-logo" src="' + logoPath() + '" alt="Museo de Historia de la Biblia" width="72" height="72"></span>' +
       '<div>' +
         (sala ? '<p class="sala">' + esc(sala) + '</p>' : '') +
         (titulo ? '<h1>' + esc(titulo) + '</h1>' : '') +
